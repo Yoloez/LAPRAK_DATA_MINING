@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.1.9)  25 SEP 2026 14:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.1.9)  19 NOV 2026 23:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -305,31 +305,59 @@ LaTeX Info: Redefining \Relbar on input line 971.
 \mathdisplay@stack=\toks26
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
+) (D:\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen168
+\lightrulewidth=\dimen169
+\cmidrulewidth=\dimen170
+\belowrulesep=\dimen171
+\belowbottomsep=\dimen172
+\aboverulesep=\dimen173
+\abovetopsep=\dimen174
+\cmidrulesep=\dimen175
+\cmidrulekern=\dimen176
+\defaultaddspace=\dimen177
+\@cmidla=\count297
+\@cmidlb=\count298
+\@aboverulesep=\dimen178
+\@belowrulesep=\dimen179
+\@thisruleclass=\count299
+\@lastruleclass=\count300
+\@thisrulewidth=\dimen180
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen181
+\ar@mcellbox=\box57
+\extrarowheight=\dimen182
+\NC@list=\toks27
+\extratabsurround=\skip71
+\backup@length=\skip72
+\ar@cellbox=\box58
 ) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count297
-\l__pdf_internal_box=\box57
+\l__color_backend_stack_int=\count301
+\l__pdf_internal_box=\box59
 ) (template.aux)
 \openout1 = `template.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 65.
-LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -367,78 +395,192 @@ LaTeX Font Info:    ... okay on input line 65.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count298
-\scratchdimen=\dimen168
-\scratchbox=\box58
-\nofMPsegments=\count299
-\nofMParguments=\count300
-\everyMPshowfont=\toks27
-\MPscratchCnt=\count301
-\MPscratchDim=\dimen169
-\MPnumerator=\count302
-\makeMPintoPDFobject=\count303
-\everyMPtoPDFconversion=\toks28
+\scratchcounter=\count302
+\scratchdimen=\dimen183
+\scratchbox=\box60
+\nofMPsegments=\count303
+\nofMParguments=\count304
+\everyMPshowfont=\toks28
+\MPscratchCnt=\count305
+\MPscratchDim=\dimen184
+\MPnumerator=\count306
+\makeMPintoPDFobject=\count307
+\everyMPtoPDFconversion=\toks29
 ) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
- (D:\MiKTeX\tex/latex/grfext\grfext.sty
-Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
-)
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
-Package grfext Info: Graphics extension search list:
-(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps]
-(grfext)             \AppendGraphicsExtensions on input line 504.
  (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-\c@lstlisting=\count304
-Package hyperref Info: Link coloring OFF on input line 65.
+\c@lstlisting=\count308
+Package hyperref Info: Link coloring OFF on input line 69.
  (template.out) (template.out)
 \@outlinefile=\write3
 \openout3 = `template.out'.
 
-<../images/ugm.png, id=27, 1606.0pt x 1606.0pt>
+<../images/ugm.png, id=131, 1606.0pt x 1606.0pt>
 File: ../images/ugm.png Graphic file (type png)
 <use ../images/ugm.png>
-Package pdftex.def Info: ../images/ugm.png  used on input line 80.
-(pdftex.def)             Requested size: 199.15665pt x 199.16928pt.
+Package pdftex.def Info: ../images/ugm.png  used on input line 83.
+(pdftex.def)             Requested size: 184.94342pt x 184.9429pt.
  [1
 
-{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <../images/ugm.png>]
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.122 \newpage
-               [1] [2] (template.bbl
+{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <../images/ugm.png>] [1]
+Overfull \hbox (3.71112pt too wide) in paragraph at lines 135--136
+\OT1/cmr/m/n/12 lek-sikal diskrit (kata atau to-ken) meng-gu-nakan modul to-kenisasi ba-hasa, seperti
+ []
 
-LaTeX Warning: Empty `thebibliography' environment on input line 24.
+[2]
+Overfull \hbox (0.3896pt too wide) in paragraph at lines 153--154
+[]\OT1/cmr/bx/n/12 Term Frequency-Inverse Doc-u-ment Fre-quency (TF-IDF): \OT1/cmr/m/n/12 Mem-berikan
+ []
 
-) [3] (template.aux)
+[3]
+Overfull \hbox (13.70836pt too wide) in paragraph at lines 167--168
+\OT1/cmr/m/it/12 neu-ral net-work\OT1/cmr/m/n/12 ) yang ter-diri atas lapisan ma-sukan, lapisan tersem-bunyi berbobot,
+ []
+
+[4] (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 192.
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <8> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 193.
+
+Overfull \hbox (96.81949pt too wide) in paragraph at lines 194--195
+[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+
+Overfull \hbox (142.7205pt too wide) in paragraph at lines 195--196
+[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
+ []
+
+[5] [6]
+Overfull \hbox (19.80403pt too wide) in paragraph at lines 247--248
+[]\OT1/cmr/m/n/12 Teks ulasan diber-sihkan dari sebu-tan akun maska-pai (\OT1/cmtt/m/n/12 @VirginAmerica \OT1/cmr/m/n/12 dan \OT1/cmtt/m/n/12 @united\OT1/cmr/m/n/12 )
+ []
+
+[7]
+Overfull \hbox (2.74898pt too wide) in paragraph at lines 320--320
+[]\OT1/cmr/bx/n/12 In [11] dan In [12]: Stop-words Re-moval dan Lemma-ti-za-tion (Word-
+ []
+
+[8] [9]
+Overfull \hbox (14.50334pt too wide) in paragraph at lines 389--390
+\OT1/cmr/m/n/12 Perbandingan an-tara daf-tar to-ken (\OT1/cmtt/m/n/12 list[]tokens[]lemma\OT1/cmr/m/n/12 ) dan teks ter-struk-tur (\OT1/cmtt/m/n/12 new[]doc\OT1/cmr/m/n/12 )
+ []
+
+[10] [11]
+<../images/tugas1_pie.png, id=446, 361.35pt x 361.35pt>
+File: ../images/tugas1_pie.png Graphic file (type png)
+<use ../images/tugas1_pie.png>
+Package pdftex.def Info: ../images/tugas1_pie.png  used on input line 491.
+(pdftex.def)             Requested size: 204.85802pt x 204.85786pt.
+ [12] [13 <../images/tugas1_pie.png>] [14] [15] [16] [17]
+Overfull \hbox (60.28462pt too wide) in paragraph at lines 736--746
+ [][] 
+ []
+
+<../images/tugas1_cm_mlp_bow.png, id=704, 289.08pt x 252.945pt>
+File: ../images/tugas1_cm_mlp_bow.png Graphic file (type png)
+<use ../images/tugas1_cm_mlp_bow.png>
+Package pdftex.def Info: ../images/tugas1_cm_mlp_bow.png  used on input line 754.
+(pdftex.def)             Requested size: 204.85802pt x 179.24869pt.
+<../images/tugas1_cm_mlp_tfidf.png, id=705, 289.08pt x 252.945pt>
+File: ../images/tugas1_cm_mlp_tfidf.png Graphic file (type png)
+<use ../images/tugas1_cm_mlp_tfidf.png>
+Package pdftex.def Info: ../images/tugas1_cm_mlp_tfidf.png  used on input line 761.
+(pdftex.def)             Requested size: 204.85802pt x 179.24869pt.
+[18]
+<../images/tugas1_cm_dt_bow.png, id=726, 289.08pt x 252.945pt>
+File: ../images/tugas1_cm_dt_bow.png Graphic file (type png)
+<use ../images/tugas1_cm_dt_bow.png>
+Package pdftex.def Info: ../images/tugas1_cm_dt_bow.png  used on input line 771.
+(pdftex.def)             Requested size: 204.85802pt x 179.24869pt.
+<../images/tugas1_cm_dt_tfidf.png, id=727, 289.08pt x 252.945pt>
+File: ../images/tugas1_cm_dt_tfidf.png Graphic file (type png)
+<use ../images/tugas1_cm_dt_tfidf.png>
+Package pdftex.def Info: ../images/tugas1_cm_dt_tfidf.png  used on input line 778.
+(pdftex.def)             Requested size: 204.85802pt x 179.24869pt.
+
+Overfull \hbox (5.50417pt too wide) in paragraph at lines 785--786
+[]\OT1/cmr/m/n/12 Representasi grafis frekuensi kata ulasan pener-ban-gan dibuat meng-gu-nakan modul
+ []
+
+[19 <../images/tugas1_cm_mlp_bow.png> <../images/tugas1_cm_mlp_tfidf.png> <../images/tugas1_cm_dt_bow.png> <../images/tugas1_cm_dt_tfidf.png>]
+<../images/tugas1_wordcloud.png, id=747, 578.16pt x 361.35pt>
+File: ../images/tugas1_wordcloud.png Graphic file (type png)
+<use ../images/tugas1_wordcloud.png>
+Package pdftex.def Info: ../images/tugas1_wordcloud.png  used on input line 803.
+(pdftex.def)             Requested size: 349.97203pt x 218.73045pt.
+ [20 <../images/tugas1_wordcloud.png>]
+Overfull \hbox (5.66527pt too wide) in paragraph at lines 840--841
+[]\OT1/cmr/m/n/12 Untuk memenuhi tu-gas ini se-cara kom-pre-hen-sif, dip-ilih dataset ulasan film bioskop
+ []
+
+
+Overfull \hbox (14.11505pt too wide) in paragraph at lines 842--842
+[]\OT1/cmr/bx/n/14.4 Eksplorasi Data dan Pra-pemrosesan Teks Dataset IMDB 
+ []
+
+<../images/tugas2_pie.png, id=777, 361.35pt x 361.35pt>
+File: ../images/tugas2_pie.png Graphic file (type png)
+<use ../images/tugas2_pie.png>
+Package pdftex.def Info: ../images/tugas2_pie.png  used on input line 852.
+(pdftex.def)             Requested size: 204.85802pt x 204.85786pt.
+[21]
+<../images/tugas2_wordcloud.png, id=784, 578.16pt x 361.35pt>
+File: ../images/tugas2_wordcloud.png Graphic file (type png)
+<use ../images/tugas2_wordcloud.png>
+Package pdftex.def Info: ../images/tugas2_wordcloud.png  used on input line 870.
+(pdftex.def)             Requested size: 349.97203pt x 218.73045pt.
+ [22 <../images/tugas2_pie.png>]
+Overfull \hbox (18.57057pt too wide) in paragraph at lines 891--892
+[]\OT1/cmr/bx/n/12 Multi-Layer Per-cep-tron (MLP): \OT1/cmr/m/n/12 Jaringan saraf tiruan maju (\OT1/cmr/m/it/12 max[]iter=1000\OT1/cmr/m/n/12 ). 
+ []
+
+[23 <../images/tugas2_wordcloud.png>]
+Overfull \hbox (33.0421pt too wide) in paragraph at lines 901--919
+ [][] 
+ []
+
+<../images/tugas2_model_comparison.png, id=810, 867.24pt x 361.35pt>
+File: ../images/tugas2_model_comparison.png Graphic file (type png)
+<use ../images/tugas2_model_comparison.png>
+Package pdftex.def Info: ../images/tugas2_model_comparison.png  used on input line 923.
+(pdftex.def)             Requested size: 426.79135pt x 177.82945pt.
+[24 <../images/tugas2_model_comparison.png>]
+<../images/tugas2_cm_best.png, id=826, 289.08pt x 252.945pt>
+File: ../images/tugas2_cm_best.png Graphic file (type png)
+<use ../images/tugas2_cm_best.png>
+Package pdftex.def Info: ../images/tugas2_cm_best.png  used on input line 951.
+(pdftex.def)             Requested size: 204.85802pt x 179.24869pt.
+ [25] [26 <../images/tugas2_cm_best.png>]
+Overfull \hbox (25.43137pt too wide) in paragraph at lines 967--968
+\OT1/cmr/m/n/12 iso-lasi. Na-mun, peng-gu-naan model ansam-bel \OT1/cmr/m/it/12 Ran-dom For-est \OT1/cmr/m/n/12 mampu meningkatkan
+ []
+
+[27] [28] (template.bbl) [29] (template.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-
-
-Package rerunfilecheck Warning: File `template.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `template.out':
-(rerunfilecheck)             Before: FB3A50C7A7AB37ABC1CFD13C0F93E702;586
-(rerunfilecheck)             After:  18F9317F97EA861E8ECC5103CA9C3600;581.
+Package rerunfilecheck Info: File `template.out' has not changed.
+(rerunfilecheck)             Checksum: 156DF4C638E8B7837948AE43DFBC4078;9255.
  ) 
 Here is how much of TeX's memory you used:
- 11755 strings out of 474486
- 180954 string characters out of 5744228
- 1931542 words of memory out of 5000000
- 33882 multiletter control sequences out of 15000+600000
- 562997 words of font info for 53 fonts, out of 8000000 for 9000
+ 13770 strings out of 474486
+ 207040 string characters out of 5744228
+ 2244542 words of memory out of 5000000
+ 35299 multiletter control sequences out of 15000+600000
+ 566632 words of font info for 66 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,6n,79p,307b,521s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb>
-Output written on template.pdf (4 pages, 2899822 bytes).
+ 75i,11n,79p,679b,2119s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
+Output written on template.pdf (30 pages, 6594875 bytes).
 PDF statistics:
- 64 PDF objects out of 1000 (max. 8388607)
- 12 named destinations out of 1000 (max. 500000)
- 54 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1050 PDF objects out of 1200 (max. 8388607)
+ 596 named destinations out of 1000 (max. 500000)
+ 312 words of extra memory for PDF output out of 10000 (max. 10000000)
 

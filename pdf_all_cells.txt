@@ -1,0 +1,619 @@
+
+<<< PAGE 1 >>>
+Tugas 1
+# Classification model for text dataset
+ 
+ 
+Text classification adalah tugas dalam pemrosesan bahasa alami (Natural Language Processing/NLP) di mana teks 
+diberikan dan model bertugas untuk menentukan kategori atau label yang sesuai untuk teks tersebut. Tujuannya adalah 
+untuk mengelompokkan teks ke dalam kategori-kategori yang telah ditentukan sebelumnya. Contoh umum dari text 
+classification termasuk mengklasifikasikan email sebagai spam atau bukan spam, mengklasifikasikan artikel berita ke 
+dalam topik-topik tertentu seperti politik, olahraga, atau hiburan, dan mengklasifikasikan ulasan produk sebagai 
+positif, negatif, atau netral.
+ 
+ 
+Sentiment analysis adalah sub-bidang dari text classification yang khususnya fokus pada menentukan sentimen atau 
+opini yang terkandung dalam teks. Tujuannya adalah untuk menentukan apakah teks tersebut mengandung sentimen positif, 
+negatif, atau netral. Sentiment analysis dapat digunakan untuk menganalisis opini pelanggan dalam ulasan produk, 
+tanggapan pengguna dalam media sosial, atau sentimen umum terhadap suatu topik dalam artikel berita.
+ 
+ 
+Proses text classification dan sentiment analysis sering melibatkan langkah-langkah seperti:
+ 
+ 
+- Preprocessing: Tahap ini melibatkan membersihkan teks dari informasi yang tidak relevan, seperti tanda baca, 
+karakter khusus, dan kata-kata yang tidak memberikan informasi penting (stopwords). Selain itu, teks sering 
+dinormalisasi, misalnya dengan mengubah semua huruf menjadi huruf kecil.
+ 
+- Tokenization: Teks dibagi menjadi unit-unit yang lebih kecil seperti kata-kata atau token. Ini memungkinkan teks 
+untuk diolah secara lebih terstruktur.
+ 
+- Pembuatan Fitur: Teks diubah menjadi representasi numerik yang dapat dimengerti oleh model. Ini sering melibatkan 
+pembuatan vektor fitur menggunakan teknik seperti Bag of Words (BoW) atau Term Frequency-Inverse Document Frequency 
+(TF-IDF).
+ 
+- Pelatihan Model: Model pembelajaran mesin, seperti klasifikasi teks atau algoritma analisis sentimen, dilatih 
+menggunakan data yang telah diproses. Ini melibatkan memberikan model contoh-contoh teks beserta label-label yang 
+sesuai.
+ 
+- Evaluasi: Performa model dievaluasi menggunakan metrik-metrik seperti akurasi, presisi, recall, dan F1-score untuk 
+memastikan bahwa model dapat melakukan klasifikasi teks atau analisis sentimen dengan baik.
+ 
+<<< PAGE 2 >>>
+Donwload dataset: https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment
+(https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment)
+Jelaskan tujuan dataset ini
+In [1]:
+In [2]:
+Out[1]: tweet_id airline_sentiment airline_sentiment_confidence negativereason negativereason_confidence airline airline_sentiment_gold
+0 570306133677760513 neutral 1.0000 NaN NaN Virgin
+America NaN
+1 570301130888122368 positive 0.3486 NaN 0.0000 Virgin
+America NaN
+2 570301083672813571 neutral 0.6837 NaN NaN Virgin
+America NaN
+3 570301031407624196 negative 1.0000 Bad Flight 0.7033 Virgin
+America NaN
+4 570300817074462722 negative 1.0000 Can't Tell 1.0000 Virgin
+America NaN
+Out[2]: (14640, 15)
+import pandas as pd
+df = pd.read_csv('https://raw.githubusercontent.com/ganjar87/data_science_practice/main/Tweets.csv', delimiter=',')
+#df = pd.read_csv('https://raw.githubusercontent.com/ganjar87/data_science_practice/main/IMDB_small_size.csv', delimite
+df.head()
+df.shape
+<<< PAGE 3 >>>
+resize dataset
+In [3]:
+Remove neutral
+In [4]:
+In [5]:
+In [6]:
+Out[3]: (1000, 15)
+Out[5]: (728, 15)
+Out[6]: tweet_id airline_sentiment airline_sentiment_confidence negativereason negativereason_confidence airline airline_sentiment_gold
+1 570301130888122368 positive 0.3486 NaN 0.0000 Virgin
+America NaN
+3 570301031407624196 negative 1.0000 Bad Flight 0.7033 Virgin
+America NaN
+4 570300817074462722 negative 1.0000 Can't Tell 1.0000 Virgin
+America NaN
+5 570300767074181121 negative 1.0000 Can't Tell 0.6842 Virgin
+America NaN
+6 570300616901320704 positive 0.6745 NaN 0.0000 Virgin
+America NaN
+df_resize = df.iloc[:1000]
+df_resize.shape
+df_resize = df_resize[df_resize.airline_sentiment    != 'neutral']
+df_resize.shape
+df_resize.head()
+<<< PAGE 4 >>>
+tokenization
+In [7]:
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Unzipping tokenizers/punkt.zip.
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+ 
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+ 
+list_tokens = list()
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  list_tokens.append(tokens)
+<<< PAGE 5 >>>
+In [8]:
+Out[8]: ['having',
+'problems',
+'Flight',
+'Booking',
+'Problems',
+'on',
+'the',
+'web',
+'site',
+'.',
+'keeps',
+'giving',
+'me',
+'an',
+'error',
+'and',
+'to',
+'contact',
+'by',
+'phone',
+'.',
+'phone',
+'is',
+'30',
+'minute',
+'wait',
+'.']
+list_tokens[103]
+<<< PAGE 6 >>>
+tokenization, removing stopwords, stemming
+In [9]:
+In [10]:
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package stopwords to /root/nltk_data...
+[nltk_data]   Unzipping corpora/stopwords.zip.
+@VirginAmerica having problems Flight Booking Problems on the web site. keeps giving me an error and to contact by pho
+ne.  phone is 30 minute wait.
+['problem', 'flight', 'book', 'problem', 'web', 'site', 'give', 'error', 'contact', 'phone', 'phone', 'minut', 'wait']
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+nltk.download('stopwords')
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+ 
+ 
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+list_tokens_stem = list()
+porter = PorterStemmer()
+ 
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  # merubah tokens menjadi huruf kecil semua
+  tokens = [w.lower() for w in tokens]
+  tokens = [word for word in tokens if word.isalpha()]
+  # menghapus stop words
+  tokens = [word for word in tokens if not word in stopwords.words()]
+  # melakukan stemming
+  tokens = [porter.stem(word) for word in tokens]
+  list_tokens_stem.append(tokens)
+ 
+print(lines[103])
+print(list_tokens_stem[103])
+ 
+<<< PAGE 7 >>>
+removing stopword + lemmatization
+In [11]:
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package stopwords to /root/nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to /root/nltk_data...
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+nltk.download('stopwords')
+from nltk.corpus import stopwords
+#from nltk.stem import PorterStemmer
+ 
+nltk.download('wordnet')
+from nltk.stem import WordNetLemmatizer
+ 
+ 
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+list_tokens_lemma = list()
+#porter = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+ 
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  # merubah tokens menjadi huruf kecil semua
+  tokens = [w.lower() for w in tokens]
+  tokens = [word for word in tokens if word.isalpha()]
+  # menghapus stop words
+  tokens = [word for word in tokens if not word in stopwords.words()]
+  # melakukan stemming
+  #tokens = [porter.stem(word) for word in tokens]
+  # melakukan lemmatization
+  tokens = [lemmatizer.lemmatize(word) for word in tokens]
+ 
+  list_tokens_lemma.append(tokens)
+<<< PAGE 8 >>>
+In [12]:
+Feature Extraction
+bag of words
+In [13]:
+Out[12]: ['problem',
+'flight',
+'booking',
+'problem',
+'web',
+'site',
+'giving',
+'error',
+'contact',
+'phone',
+'phone',
+'minute',
+'wait']
+list_tokens_lemma[103]
+from sklearn.feature_extraction.text import CountVectorizer
+ 
+new_doc = list()
+#ambil dari hasil lemmatization misalnya
+for doc in list_tokens_lemma:
+  row = ' '.join(doc)
+  new_doc.append(row)
+ 
+vectorizer = CountVectorizer(max_features=1000)
+X_input_bow = vectorizer.fit_transform(new_doc)
+<<< PAGE 9 >>>
+In [14]:
+In [15]:
+Out[14]: [['added', 'commercial', 'experience', 'tacky'],
+['aggressive',
+  'blast',
+  'obnoxious',
+  'entertainment',
+  'guest',
+  'face',
+  'amp',
+  'recourse'],
+['big'],
+['pay', 'flight', 'seat', 'playing', 'flying'],
+['time', 'fly', 'vx', 'ear', 'worm', 'away'],
+['virginamerica'],
+['amazing', 'arrived', 'hour', 'early'],
+['lt', 'pretty', 'graphic', 'minimal', 'iconography'],
+['great', 'deal', 'trip', 'australia', 'amp', 'trip', 'p'],
+['virginmedia',
+  'flying',
+  'fabulous',
+  'seductive',
+  'sky',
+  'stress',
+  'away',
+  'travel',
+  'http']]
+Out[15]: ['added commercial experience tacky',
+'aggressive blast obnoxious entertainment guest face amp recourse',
+'big',
+'pay flight seat playing flying',
+'time fly vx ear worm away',
+'virginamerica',
+'amazing arrived hour early',
+'lt pretty graphic minimal iconography',
+'great deal trip australia amp trip p',
+'virginmedia flying fabulous seductive sky stress away travel http']
+list_tokens_lemma[:10]
+new_doc[:10]
+<<< PAGE 10 >>>
+In [16]:
+TF-IDF
+In [17]:
+['absolute' 'access' 'account' 'add' 'added' 'adding' 'additional'
+'address' 'advance' 'afford' 'agent' 'ago' 'ahead' 'air' 'aircraft'
+'airline' 'airport' 'amazing' 'america' 'americanair' 'amp' 'angry'
+'answer' 'answering' 'anxiety' 'apology' 'app' 'apparently' 'applied'
+'appreciate' 'appropriate' 'arrived' 'arrives' 'arriving' 'asap' 'ase'
+'asked' 'assist' 'assistance' 'atrocious' 'attendant' 'austin' 'avail'
+'available' 'aviv' 'award' 'away' 'awesome' 'back' 'bag' 'baggage' 'bank'
+'bday' 'big' 'bin' 'birthday' 'bit' 'board' 'boarded' 'boarding' 'book'
+'booked' 'booking' 'bos' 'boston' 'bought' 'brand' 'break' 'broken'
+'browser' 'bug' 'business' 'button' 'buy' 'cabin' 'cake' 'call' 'called'
+'calling' 'cancelled' 'captain' 'car' 'card' 'carrier' 'carrieunderwood'
+'carry' 'carseat' 'case' 'caused' 'center' 'central' 'challenge' 'chance'
+'change' 'charge' 'charging' 'cheapflights' 'check' 'checked' 'checkin'
+'checking' 'cheese' 'child' 'city' 'claim' 'class' 'closed' 'clothes'
+'club' 'coach' 'code' 'codeshare' 'cold' 'comfort' 'comment' 'common'
+'company' 'compensation' 'complaint' 'completely' 'computer'
+'confirmation' 'congrats' 'connecting' 'connection' 'consider'
+'consistent' 'constant' 'constantly' 'contact' 'continue' 'cool'
+'correct' 'cost' 'count' 'country' 'course' 'credit' 'crew' 'cross' 'cs'
+' tl ' ' t' ' t ' ' t i ' ' t' 'd ll ' 'd i '
+print(vectorizer.get_feature_names_out())
+print(X_input_bow.toarray())
+print(vectorizer.vocabulary_)
+print(X_input_bow.shape)
+ 
+from sklearn.feature_extraction.text import TfidfVectorizer
+new_doc = list()
+# ambil dari hasil lemmatization misalnya
+for doc in list_tokens_lemma:
+  row = ' '.join(doc)
+  new_doc.append(row)
+ 
+tfidf_vectorizer = TfidfVectorizer(max_features=1000)
+X_input_tfidf = tfidf_vectorizer.fit_transform(new_doc)
+<<< PAGE 11 >>>
+In [18]:
+Classification models
+['absolute' 'access' 'account' 'add' 'added' 'adding' 'additional'
+'address' 'advance' 'afford' 'agent' 'ago' 'ahead' 'air' 'aircraft'
+'airline' 'airport' 'amazing' 'america' 'americanair' 'amp' 'angry'
+'answer' 'answering' 'anxiety' 'apology' 'app' 'apparently' 'applied'
+'appreciate' 'appropriate' 'arrived' 'arrives' 'arriving' 'asap' 'ase'
+'asked' 'assist' 'assistance' 'atrocious' 'attendant' 'austin' 'avail'
+'available' 'aviv' 'award' 'away' 'awesome' 'back' 'bag' 'baggage' 'bank'
+'bday' 'big' 'bin' 'birthday' 'bit' 'board' 'boarded' 'boarding' 'book'
+'booked' 'booking' 'bos' 'boston' 'bought' 'brand' 'break' 'broken'
+'browser' 'bug' 'business' 'button' 'buy' 'cabin' 'cake' 'call' 'called'
+'calling' 'cancelled' 'captain' 'car' 'card' 'carrier' 'carrieunderwood'
+'carry' 'carseat' 'case' 'caused' 'center' 'central' 'challenge' 'chance'
+'change' 'charge' 'charging' 'cheapflights' 'check' 'checked' 'checkin'
+'checking' 'cheese' 'child' 'city' 'claim' 'class' 'closed' 'clothes'
+'club' 'coach' 'code' 'codeshare' 'cold' 'comfort' 'comment' 'common'
+'company' 'compensation' 'complaint' 'completely' 'computer'
+'confirmation' 'congrats' 'connecting' 'connection' 'consider'
+'consistent' 'constant' 'constantly' 'contact' 'continue' 'cool'
+'correct' 'cost' 'count' 'country' 'course' 'credit' 'crew' 'cross' 'cs'
+' tl ' ' t' ' t ' ' t i ' ' t' 'd ll ' 'd i '
+print(tfidf_vectorizer.get_feature_names_out())
+print(X_input_tfidf.toarray())
+print(tfidf_vectorizer.vocabulary_)
+print(X_input_tfidf.shape)
+<<< PAGE 12 >>>
+In [19]:
+ import matplotlib.pyplot as plt
+ 
+data = df_resize['airline_sentiment'].value_counts()
+data.plot(kind='pie',autopct='%.2f%%')
+plt.show()
+<<< PAGE 13 >>>
+MLP + BOW
+<<< PAGE 14 >>>
+In [20]: from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.neural_network import MLPClassifier
+import numpy as np
+ 
+ 
+# get X and y
+df_X = X_input_bow
+df_y = df_resize['airline_sentiment']
+ 
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+ 
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+ 
+#mulai learning
+model=MLPClassifier(max_iter=1000)
+#model=MLPClassifier(max_iter=1000, random_state=42, activation='logistic')
+model.fit(X_train, y_train)
+ 
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred, average='macro'))
+print('Recall ',recall_score(y_test, y_pred, average='macro'))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+ 
+from sklearn.metrics import f1_score
+<<< PAGE 15 >>>
+In [21]:
+Accuracy  0.821917808219178
+Precision  0.7910354845403611
+Recall  0.7777777777777777
+Confusion matrix  [[136  17]
+[ 22  44]]
+F1  0.7837557282831606
+Out[21]: (728, 1000)
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+df_X.shape
+<<< PAGE 16 >>>
+MLP + TFIDF
+<<< PAGE 17 >>>
+In [22]: from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+ 
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.neural_network import MLPClassifier
+ 
+ 
+# get X and y
+df_X = X_input_tfidf
+df_y = df_resize['airline_sentiment']
+ 
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+ 
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+ 
+#mulai learning
+model=MLPClassifier(max_iter=1000)
+#model=MLPClassifier(max_iter=1000, random_state=42, activation='logistic')
+model.fit(X_train, y_train)
+ 
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+ 
+from sklearn.metrics import f1_score
+<<< PAGE 18 >>>
+Accuracy  0.8447488584474886
+Precision  0.7758620689655172
+Recall  0.6818181818181818
+Confusion matrix  [[140  13]
+[ 21  45]]
+F1  0.8087630984179166
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+<<< PAGE 19 >>>
+DT + BOW
+<<< PAGE 20 >>>
+In [23]: from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+ 
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.tree import DecisionTreeClassifier
+ 
+ 
+# get X and y
+df_X = X_input_bow
+df_y = df_resize['airline_sentiment']
+ 
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+ 
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+ 
+ 
+#mulai learning
+model=DecisionTreeClassifier()
+model.fit(X_train, y_train)
+ 
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+ 
+from sklearn.metrics import f1_score
+<<< PAGE 21 >>>
+Accuracy  0.7168949771689498
+Precision  0.5227272727272727
+Recall  0.696969696969697
+Confusion matrix  [[111  42]
+[ 20  46]]
+F1  0.6895463691238339
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+<<< PAGE 22 >>>
+DT + TFIDF
+<<< PAGE 23 >>>
+In [24]: from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+ 
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.tree import DecisionTreeClassifier
+ 
+ 
+# get X and y
+df_X = X_input_tfidf
+df_y = df_resize['airline_sentiment']
+ 
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+ 
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+ 
+ 
+#mulai learning
+model=DecisionTreeClassifier()
+model.fit(X_train, y_train)
+ 
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+ 
+from sklearn.metrics import f1_score
+<<< PAGE 24 >>>
+Word Cloud
+graphical representations of word frequency that give greater prominence to words that appear more frequently in a source text
+Accuracy  0.6986301369863014
+Precision  0.5
+Recall  0.6212121212121212
+Confusion matrix  [[112  41]
+[ 25  41]]
+F1  0.6632339235787512
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+<<< PAGE 25 >>>
+In [25]: from wordcloud import WordCloud
+ 
+text = ' '.join(new_doc)
+wordcloud = WordCloud(width = 800, height = 800, background_color="white")
+wordcloud = wordcloud.generate_from_text(text)
+# Display the generated image:
+plt.figure(figsize=(8, 8), dpi=100)
+plt.imshow(wordcloud, interpolation='bilinear')
+plt.axis("off")
+plt.show()
+<<< PAGE 26 >>>
+
+<<< PAGE 27 >>>
+In [26]:
+Tugas 2
+Silahkan mencari dataset lain. Dari dataset tersebut, ambil 1000 baris saja untuk mempercepat komputasi
+Dengan menggunakan kombinasi antara BOW atau TF-IDF, pasangkan dengan model klasifikasi, seperti MLP, DT, RF, LR, AdaBoost, dll
+Tampilkan hasilnya, dan pilih kombinasi terbaik (feature extraction method + classifier)
+Out[26]: 'added commercial experience tacky aggressive blast obnoxious entertainment guest face amp recourse big pay flight 
+seat playing flying time fly vx ear worm away virginamerica amazing arrived hour early lt pretty graphic minimal ic
+onography great deal trip australia amp trip p virginmedia flying fabulous seductive sky stress away travel http  s
+chedule excited cross country flight lax mco heard great thing virgin america flew nyc sfo week fully seat due larg
+e gentleman side flying amazingly awesome fly fare time carrier seat available select love graphic http love hipste
+r innovation feel brand guy messed seating reserved seating friend guy gave seat away free internet status match pr
+ogram applied week called emailed response happened ur vegan food option ur site eat hr fail amazing cold air vent 
+noair worstflightever roasted sfotobos bked cool birthday trip add elevate entered middle flight booking problem le
+ft expensive headphone flight iad lax today seat answering amp f number lax awaiting return phone call prefer onlin
+e option great news america start flight hawaii year http pacificbiznews moodlighting fly experience cool calming m
+oodlitmonday freddieawards airline hand chat support working site http view downtown angeles hollywood sign rain mo
+untain http hey time flyer week excited hard time flight added elevate account elevategold reason rock wow blew min
+d ladygaga carrieunderwood julie andrew ladygaga impressive carrieunderwood excited gt book week amp page load thx 
+spotify stat guiltypleasures ladygaga carrieunderwood lady gaga amazing called week ago adding flight elevate shown 
+ladygaga carrieunderwood love beat classic heyyyy guyyyys hour call virgin hold minute earlier flight nyc tonight e
+arlier congrats winning travelzoo award deal airline http fine lost bag airline awesome lax loft step game dirty ta
+ble floor http worried great ride plane great crew airline awesome flew yall sat morning correct bill customer serv
+ice speak human asap supp traveler southwestair customer service jetblue neverflyvirginforbusiness applied member i
+nflight crew team interested flightattendant dreampath begrudgingly airline delayed late flight interesting flying 
+ ll d fli ht fli ht fl i i f b i di i ti i h d b i t l t fl i
+text

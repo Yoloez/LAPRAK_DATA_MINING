@@ -2,127 +2,974 @@
 \usepackage[a4paper, margin=3cm]{geometry}
 \usepackage{graphicx}
 \usepackage{setspace}
-% \usepackage{times}
 \usepackage{ragged2e}
-\usepackage{graphicx}
 \usepackage{titling}
-\usepackage{geometry}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{float}
 \usepackage{hyperref}
 \usepackage{indentfirst}
-\usepackage{setspace}
-% \usepackage[natbibapa]{apacite}
-% \usepackage{natbib}
 \usepackage{chngcntr}
 \usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
 
 \renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
 \renewcommand\thesection{\Alph{section}}
 
-\definecolor{codebg}{RGB}{255,255,255}   % background putih seperti sel Jupyter
+\definecolor{codebg}{RGB}{250,250,250}   
 \definecolor{codetext}{RGB}{0,0,0}
 \definecolor{linenumcol}{RGB}{128,128,128}
-\definecolor{pykw}{RGB}{0,128,0}         % keyword (def, if, for, import, dll) - hijau
-\definecolor{pystr}{RGB}{186,33,33}      % string - merah kecoklatan
-\definecolor{commentcol}{RGB}{64,128,128}% comment - abu kebiruan
-\definecolor{pyfunc}{RGB}{0,0,255}       % fungsi/built-in - biru
-\definecolor{pyconst}{RGB}{0,128,0}      % True/False/None - hijau (sama seperti keyword)
-\definecolor{pyvar}{RGB}{150,0,150}      % variabel khusus (opsional)
+\definecolor{pykw}{RGB}{0,128,0}         
+\definecolor{pystr}{RGB}{186,33,33}      
+\definecolor{commentcol}{RGB}{64,128,128}
+\definecolor{pyfunc}{RGB}{0,0,255}       
+\definecolor{pyconst}{RGB}{0,128,0}      
 
 \lstdefinestyle{pythonnb}{
     backgroundcolor=\color{codebg},
-    basicstyle=\ttfamily\small\color{codetext},
+    basicstyle=\ttfamily\scriptsize\color{codetext},
     breaklines=true,
     breakatwhitespace=true,
     tabsize=4,
     showstringspaces=false,
     numbers=left,
     numberstyle=\tiny\color{linenumcol},
-    numbersep=10pt,
+    numbersep=8pt,
     frame=single,
-    rulecolor=\color{gray!40},
-    framesep=5pt,
-    xleftmargin=18pt,
-    % Bahasa Python
+    rulecolor=\color{gray!30},
+    framesep=4pt,
+    xleftmargin=14pt,
     language=Python,
     morekeywords={self, as, with, lambda, yield, async, await},
     keywordstyle=\color{pykw}\bfseries,
-    % String (merah kecoklatan)
     stringstyle=\color{pystr},
-    % Comment (abu kebiruan, italic)
     commentstyle=\color{commentcol}\itshape,
-    % Fungsi / built-in umum (biru)
     emph={print, len, range, int, str, float, type, open, input, list, dict, set, tuple, sum, min, max, sorted, enumerate, zip, map, filter, isinstance},
     emphstyle=\color{pyfunc},
-    % Konstanta True/False/None (hijau, bold)
     emph={[2]True, False, None},
     emphstyle={[2]\color{pyconst}\bfseries},
 }
-\usepackage{chngcntr}
+
+\lstdefinestyle{outputnb}{
+    backgroundcolor=\color{gray!8},
+    basicstyle=\ttfamily\scriptsize\color{black},
+    breaklines=true,
+    breakatwhitespace=false,
+    tabsize=4,
+    showstringspaces=false,
+    numbers=none,
+    frame=single,
+    rulecolor=\color{gray!30},
+    framesep=4pt,
+    xleftmargin=14pt,
+}
 
 \begin{document}
-
-
 
 \begin{titlepage}
     \centering
     \onehalfspacing
+    \pagenumbering{gobble}
     
     % Judul
-    { \textbf{LAPORAN PRAKTIKUM}}\\[0.3cm]
-    { \textbf{PRAKTIKUM PENAMBANGAN DATA}}\\[0.3cm]
-    { \textbf{PERTEMUAN 1}}\\[0.3cm]
-    { \textbf{NUMPY DAN PANDAS}} \\[1.5cm]
+    {\Large \textbf{LAPORAN PRAKTIKUM}}\\[0.3cm]
+    {\Large \textbf{PRAKTIKUM PENAMBANGAN DATA}}\\[0.3cm]
+    {\Large \textbf{PERTEMUAN 11}}\\[0.3cm]
+    {\Large \textbf{TEXT CLASSIFICATION DAN SENTIMENT ANALYSIS}} \\[1.2cm]
     
-    % Logo (ganti ugm.png dengan nama file logo kamu)
-    \includegraphics[height=7cm]{../images/ugm.png}
+    % Logo
+    \includegraphics[height=6.5cm]{../images/ugm.png}
+    \\[1.2cm]
     
     % Identitas
     \begin{center}
-Disusun oleh:\\[0.3cm]
-\end{center}
-
-\begin{center}
-    \begin{tabular}{l c l}
-        Nama & : & Hanan Fijananto \\
-        NIM & : & 24/538946/SV/24555 \\
-        Kelas & : & A2\\ 
-        Dosen Pengampu & : & Dr.Imam Fahrurrozi, S.T., M.Cs.
-    \end{tabular}
-\end{center}
-
-
+        \textbf{Disusun oleh:}\\[0.3cm]
+        \begin{tabular}{l c l}
+            Nama & : & Hanan Fijananto \\
+            NIM & : & 24/538946/SV/24555 \\
+            Kelas & : & A2\\ 
+            Dosen Pengampu & : & Dr. Imam Fahrurrozi, S.T., M.Cs.
+        \end{tabular}
+    \end{center}
     
-    \vspace{1.5cm}
+    \vspace{1.2cm}
     
-    % Footer bawah
-    { \textbf{PROGRAM STUDI D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK}}\\[0.3cm]
-    { \textbf{DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA}}\\[0.3cm]
-    { \textbf{SEKOLAH VOKASI}}\\[0.3cm]
-    { \textbf{UNIVERSITAS GADJAH MADA}}\\[0.3cm]
-    { \textbf{YOGYAKARTA}}\\[0.3cm]
+    % Footer
+    {\textbf{PROGRAM STUDI D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK}}\\[0.2cm]
+    {\textbf{DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA}}\\[0.2cm]
+    {\textbf{SEKOLAH VOKASI}}\\[0.2cm]
+    {\textbf{UNIVERSITAS GADJAH MADA}}\\[0.2cm]
+    {\textbf{YOGYAKARTA}}\\[0.2cm]
     {\textbf{2026}}
     
 \end{titlepage}
 
-\doublespacing 
+\newpage
+\pagenumbering{arabic}
+\onehalfspacing
 
 \section{Tujuan}
+Tujuan dari pelaksanaan praktikum mengenai \textit{Text Classification} dan \textit{Sentiment Analysis} ini adalah sebagai berikut:
 \begin{enumerate}
-    \item 
+    \item Memahami konsep dasar pemrosesan bahasa alami (\textit{Natural Language Processing}/NLP), klasifikasi teks (\textit{text classification}), dan analisis sentimen (\textit{sentiment analysis}) dalam penambangan data.
+    \item Menguasai dan menerapkan alur kerja pra-pemrosesan data teks (\textit{text preprocessing}), meliputi pembersihan teks (\textit{data cleaning}), penyeragaman bentuk huruf (\textit{case folding}), tokenisasi (\textit{tokenization}), pemfilteran karakter khusus, penghapusan kata umum (\textit{stopwords removal}), serta normalisasi kata melalui teknik \textit{stemming} (Porter Stemmer) dan \textit{lemmatization} (WordNet Lemmatizer).
+    \item Memahami dan mengimplementasikan teknik ekstraksi fitur tekstual ke dalam bentuk matriks numerik menggunakan metode \textit{Bag of Words} (BoW) dan \textit{Term Frequency-Inverse Document Frequency} (TF-IDF).
+    \item Mengimplementasikan, melatih, dan mengevaluasi kinerja algoritma pembelajaran mesin seperti \textit{Multi-Layer Perceptron} (MLP) dan \textit{Decision Tree} (DT) pada data ulasan Twitter maskapai penerbangan (\textit{Twitter Airline Sentiment}) persis sesuai dengan alur praktikum pada Tugas 1.
+    \item Melakukan eksplorasi mandiri pada dataset teks alternatif (ulasan film IMDB 1000 sampel) dengan membandingkan enam algoritma klasifikasi (Logistic Regression, Decision Tree, Random Forest, AdaBoost, Multinomial Naive Bayes, dan Multi-Layer Perceptron) yang dikombinasikan dengan metode BoW dan TF-IDF pada Tugas 2.
+    \item Menganalisis metrik performa model (Akurasi, Presisi, \textit{Recall}, $F_1\text{-Score}$, dan matriks konfusi) untuk menentukan kombinasi ekstraksi fitur dan pengklasifikasi terbaik, serta memvisualisasikan data teks melalui grafik distribusi dan \textit{Word Cloud}.
 \end{enumerate}
+
 \section{Dasar Teori}
+
+\subsection{Pemrosesan Bahasa Alami dan Klasifikasi Teks}
+Pemrosesan Bahasa Alami (\textit{Natural Language Processing} atau NLP) merupakan cabang kecerdasan buatan dan linguistik komputasional yang berfokus pada kemampuan komputer untuk memahami, menginterpretasikan, dan memproses bahasa manusia dalam format teks alami \cite{manning2008introduction}. Berbeda dengan data tabular numerik, data teks tidak memiliki struktur relasional yang terdefinisi (\textit{unstructured data}), memiliki tingkat ambiguitas semantik yang tinggi, dan memuat jumlah kosakata unik yang sangat besar \cite{jurafsky2009speech}.
+
+Klasifikasi teks (\textit{text classification}) adalah tugas pemelajaran mesin yang bertujuan memetakan suatu dokumen teks ke dalam satu atau beberapa kategori label yang telah ditentukan sebelumnya berdasarkan kandungan semantik kata-katanya \cite{manning2008introduction}. Sub-bidang yang sangat krusial dari klasifikasi teks adalah analisis sentimen (\textit{sentiment analysis}), yaitu proses komputasional untuk mengenali opini, emosi, sikap, atau polaritas evaluatif pengguna (seperti sentimen positif atau negatif) terhadap produk, layanan, atau isu tertentu \cite{pang2008opinion}.
+
+\subsection{Tahapan Pra-pemrosesan Teks (Text Preprocessing)}
+Data teks mentah dari media sosial umumnya memuat derau (\textit{noise}) seperti tanda baca, karakter non-alfabet, kata-kata sambung, dan variasi bentuk kata yang tidak informatif. Oleh karena itu, diperlukan prosedur pra-pemrosesan terstruktur \cite{bird2009natural}:
+\begin{enumerate}
+    \item \textbf{Pembersihan Teks dan Case Folding:} Mengeliminasi karakter khusus, tanda baca, simbol, angka, dan tautan URL. Seluruh huruf diubah menjadi huruf kecil (\textit{lowercase}) agar kata dengan kapitalisasi berbeda (misalnya \textit{"Flight"} dan \textit{"flight"}) diproses sebagai satu kata yang identik.
+    \item \textbf{Tokenisasi (Tokenization):} Memecah rangkaian kalimat menjadi unit-unit leksikal diskrit (kata atau token) menggunakan modul tokenisasi bahasa, seperti fungsi \texttt{word\_tokenize} pada pustaka NLTK \cite{bird2009natural}.
+    \item \textbf{Penghapusan Stopwords:} Menghilangkan kata-kata fungsional gramatikal frekuensi tinggi (\textit{the, is, at, which, to, by, on}) yang tidak memiliki kontribusi diskriminatif dalam membedakan polaritas opini \cite{bird2009natural}.
+    \item \textbf{Stemming vs Lemmatization:}
+    \begin{itemize}
+        \item \textbf{Stemming:} Metode heuristik pemotongan afiks (awalan/akhiran) untuk memperoleh akar kata dasar (\textit{stem}). Contoh algoritma yang banyak dipakai adalah \textit{Porter Stemmer} \cite{bird2009natural}. Pendekatan ini cepat namun tidak memanfaatkan kamus leksikal bahasa, sehingga kerap menghasilkan kata yang tidak baku secara bahasa.
+        \item \textbf{Lemmatization:} Metode reduksi morfologis menuju bentuk dasar kamus resmi (\textit{lemma}) berdasarkan kamus leksikon (seperti WordNet) dan analisis kelas kata (\textit{part-of-speech}) \cite{jurafsky2009speech}. Lematisasi menghasilkan kata yang valid secara morfologi dan leksikografi.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Ekstraksi Fitur Tekstual (Feature Extraction)}
+Agar algoritma pembelajaran mesin dapat memproses data teks, setiap dokumen teks harus dikonversi menjadi representasi vektor numerik di dalam ruang fitur berdimensi berhingga \cite{manning2008introduction}:
+\begin{enumerate}
+    \item \textbf{Bag of Words (BoW):} Merepresentasikan teks sebagai frekuensi kemunculan kata tanpa memedulikan susunan tata bahasa atau urutan kata \cite{manning2008introduction}:
+    \begin{equation}
+        \text{BoW}(t, d) = \text{TF}(t, d)
+    \end{equation}
+    Kelemahan BoW adalah bahwa kata-kata umum yang sering berulang akan mendominasi nilai fitur dokumen meskipun tidak bernilai informatif.
+
+    \item \textbf{Term Frequency-Inverse Document Frequency (TF-IDF):} Memberikan pembobotan statistik yang menyeimbangkan frekuensi lokal istilah di dalam dokumen ($\text{TF}$) dengan kelangkaan global istilah tersebut di seluruh korpus dokumen ($\text{IDF}$) \cite{salton1988term, jones1972statistical}:
+    \begin{equation}
+        \text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)
+    \end{equation}
+    di mana invers frekuensi dokumen didefinisikan sebagai:
+    \begin{equation}
+        \text{IDF}(t, D) = \log\left(\frac{1 + |D|}{1 + \text{DF}(t, D)}\right) + 1
+    \end{equation}
+    dengan $|D|$ adalah total dokumen korpus dan $\text{DF}(t, D)$ adalah frekuensi dokumen yang memuat istilah $t$. Istilah yang spesifik pada sentimen tertentu akan memperoleh bobot signifikan \cite{salton1988term}.
+\end{enumerate}
+
+\subsection{Algoritma Klasifikasi Teks}
+Algoritma pembelajaran mesin yang diuji pada klasifikasi teks meliputi \cite{pedregosa2011scikit}:
+\begin{enumerate}
+    \item \textbf{Multi-Layer Perceptron (MLP):} Jaringan saraf tiruan maju (\textit{feedforward neural network}) yang terdiri atas lapisan masukan, lapisan tersembunyi berbobot, dan lapisan keluaran \cite{haykin2009neural}. Melalui aktivasi non-linear dan algoritma \textit{backpropagation}, MLP sangat tangguh menangani data teks berdimensi tinggi dan renggang (\textit{high-dimensional sparse data}).
+    \item \textbf{Decision Tree (DT):} Model berbasis struktur pohon keputusan yang mempartisi ruang fitur secara rekursif berdasarkan kriteria pemisahan ortogonal (seperti \textit{Gini Impurity}) \cite{quinlan1986induction}. Model ini mudah dipahami tetapi rentan mengalami \textit{overfitting} pada matriks teks yang renggang.
+    \item \textbf{Multinomial Naive Bayes (MNB):} Model probabilistik berbasis Teorema Bayes dengan asumsi independensi bersyarat antar fitur, yang dioptimalkan secara spesifik untuk memodelkan frekuensi diskrit kata dalam teks \cite{manning2008introduction}.
+    \item \textbf{Logistic Regression (LR):} Pengklasifikasi linier yang memetakan kombinasi linier fitur ke probabilitas kelas melalui fungsi sigmoid/logistik \cite{pedregosa2011scikit}.
+    \item \textbf{Random Forest (RF) dan AdaBoost:} Algoritma pembelajaran ansambel (\textit{ensemble learning}) berbasis gabungan pohon keputusan untuk mereduksi varians dan meningkatkan ketahanan generalisasi \cite{breiman2001random}.
+\end{enumerate}
+
+\subsection{Metrik Evaluasi Kinerja}
+Kinerja model diukur berdasarkan matriks konfusi (\textit{Confusion Matrix}) yang menghitung \textit{True Positive} (TP), \textit{True Negative} (TN), \textit{False Positive} (FP), dan \textit{False Negative} (FN) \cite{manning2008introduction}:
+\begin{align}
+    \text{Akurasi} &= \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}} \\
+    \text{Presisi} &= \frac{\text{TP}}{\text{TP} + \text{FP}} \\
+    \text{Recall} &= \frac{\text{TP}}{\text{TP} + \text{FN}} \\
+    F_1\text{-Score} &= 2 \times \frac{\text{Presisi} \times \text{Recall}}{\text{Presisi} + \text{Recall}}
+\end{align}
+
+\newpage
 \section{Hasil dan Pembahasan}
 
-\subsection{}
+\subsection{Tugas 1: Classification Model for Text Dataset (Twitter Airline)}
+Pada bagian ini disajikan implementasi lengkap Tugas 1 persis sesuai dengan alur sel kode (\textit{In}) dan keluaran konsol (\textit{Out}) yang terdapat pada dokumen praktikum Jupyter Notebook (\textit{chapter 11}).
 
+\subsubsection{In [1] dan In [2]: Pemuatan Dataset dan Pengecekan Dimensi}
+Dataset yang digunakan adalah \textit{Twitter Airline Sentiment} yang diunduh dari repositori publik data science Ganjar87. Dataset ini memuat cuitan pelanggan mengenai layanan berbagai maskapai penerbangan di Amerika Serikat. Kode berikut membaca data dan menampilkan 5 baris pertama serta dimensi keseluruhan:
+
+\begin{lstlisting}[style=pythonnb, caption={In [1] \& In [2]: Membaca dataset cuitan maskapai}]
+import pandas as pd
+df = pd.read_csv('https://raw.githubusercontent.com/ganjar87/data_science_practice/main/Tweets.csv', delimiter=',')
+#df = pd.read_csv('https://raw.githubusercontent.com/ganjar87/data_science_practice/main/IMDB_small_size.csv', delimiter=',')
+df.head()
+df.shape
+\end{lstlisting}
+
+\noindent Keluaran dari eksekusi In [1] dan In [2] pada notebook adalah:
+\begin{lstlisting}[style=outputnb, caption={Out [1] \& Out [2]: Cuplikan data dan dimensi awal}]
+Out[1]:
+             tweet_id airline_sentiment  airline_sentiment_confidence negativereason  negativereason_confidence         airline airline_sentiment_gold
+0  570306133677760513           neutral                        1.0000            NaN                        NaN  Virgin America                    NaN
+1  570301130888122368          positive                        0.3486            NaN                     0.0000  Virgin America                    NaN
+2  570301083672813571           neutral                        0.6837            NaN                        NaN  Virgin America                    NaN
+3  570301031407624196          negative                        1.0000     Bad Flight                     0.7033  Virgin America                    NaN
+4  570300817074462722          negative                        1.0000     Can't Tell                     1.0000  Virgin America                    NaN
+
+Out[2]: (14640, 15)
+\end{lstlisting}
+
+\noindent Berdasarkan Out [2], dataset memiliki 14.640 baris dan 15 kolom. Tujuan dari dataset ini adalah untuk menganalisis sentimen publik terhadap maskapai, mengekstrak alasan utama komplain pelanggan, dan mengklasifikasikan polaritas ulasan secara otomatis.
+
+\subsubsection{In [3]: Reduksi Ukuran Dataset (Resize Dataset)}
+Untuk mempercepat komputasi selama praktikum, dataset dipotong menjadi 1000 baris pertama:
+\begin{lstlisting}[style=pythonnb, caption={In [3]: Memotong dataset menjadi 1000 baris}]
+df_resize = df.iloc[:1000]
+df_resize.shape
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [3]: Dimensi data tereduksi}]
+Out[3]: (1000, 15)
+\end{lstlisting}
+
+\subsubsection{In [4], In [5], dan In [6]: Eliminasi Kelas Netral}
+Analisis difokuskan pada klasifikasi sentimen biner (\textit{negative} vs \textit{positive}) dengan membuang sentimen \textit{neutral}:
+\begin{lstlisting}[style=pythonnb, caption={In [4], In [5], In [6]: Menghapus sentimen netral}]
+df_resize = df_resize[df_resize.airline_sentiment != 'neutral']
+df_resize.shape
+df_resize.head()
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [5] \& Out [6]: Dimensi dan data setelah filter netral}]
+Out[5]: (728, 15)
+
+Out[6]:
+             tweet_id airline_sentiment  airline_sentiment_confidence negativereason  negativereason_confidence         airline airline_sentiment_gold
+1  570301130888122368          positive                        0.3486            NaN                     0.0000  Virgin America                    NaN
+3  570301031407624196          negative                        1.0000     Bad Flight                     0.7033  Virgin America                    NaN
+4  570300817074462722          negative                        1.0000     Can't Tell                     1.0000  Virgin America                    NaN
+5  570300767074181121          negative                        1.0000     Can't Tell                     0.6842  Virgin America                    NaN
+6  570300616901320704          positive                        0.6745            NaN                     0.0000  Virgin America                    NaN
+\end{lstlisting}
+
+\noindent Setelah pemfilteran, diperoleh 728 baris data sentimen biner (514 ulasan negatif dan 214 ulasan positif).
+
+\subsubsection{In [7] dan In [8]: Tokenisasi Kata}
+Teks ulasan dibersihkan dari sebutan akun maskapai (\texttt{@VirginAmerica} dan \texttt{@united}) lalu dipecah menjadi token-token kata menggunakan \texttt{word\_tokenize}:
+\begin{lstlisting}[style=pythonnb, caption={In [7]: Tokenisasi teks dengan NLTK}]
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+
+list_tokens = list()
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  list_tokens.append(tokens)
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Log unduhan paket punkt}]
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Unzipping tokenizers/punkt.zip.
+\end{lstlisting}
+
+\noindent Kemudian diperiksa token pada baris indeks ke-103:
+\begin{lstlisting}[style=pythonnb, caption={In [8]: Menampilkan token indeks ke-103}]
+list_tokens[103]
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [8]: Daftar token indeks ke-103}]
+Out[8]: ['having', 'problems', 'Flight', 'Booking', 'Problems', 'on', 'the', 'web', 'site', '.', 'keeps', 'giving', 'me', 'an', 'error', 'and', 'to', 'contact', 'by', 'phone', '.', 'phone', 'is', '30', 'minute', 'wait', '.']
+\end{lstlisting}
+
+\subsubsection{In [9] dan In [10]: Tokenisasi, Stopwords Removal, dan Stemming}
+Pada sel ini diterapkan pemfilteran karakter non-alfabet, penghapusan kata umum (\textit{stopwords}), dan pemotongan kata dasar menggunakan \texttt{PorterStemmer}:
+\begin{lstlisting}[style=pythonnb, caption={In [9]: Preprocessing dengan Porter Stemmer}]
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+nltk.download('stopwords')
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+list_tokens_stem = list()
+porter = PorterStemmer()
+
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  # merubah tokens menjadi huruf kecil semua
+  tokens = [w.lower() for w in tokens]
+  tokens = [word for word in tokens if word.isalpha()]
+  # menghapus stop words
+  tokens = [word for word in tokens if not word in stopwords.words()]
+  # melakukan stemming
+  tokens = [porter.stem(word) for word in tokens]
+  list_tokens_stem.append(tokens)
+
+print(lines[103])
+print(list_tokens_stem[103])
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={In [10]: Hasil stemming baris ke-103}]
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package stopwords to /root/nltk_data...
+[nltk_data]   Unzipping corpora/stopwords.zip.
+@VirginAmerica having problems Flight Booking Problems on the web site. keeps giving me an error and to contact by phone.  phone is 30 minute wait.
+['problem', 'flight', 'book', 'problem', 'web', 'site', 'give', 'error', 'contact', 'phone', 'phone', 'minut', 'wait']
+\end{lstlisting}
+
+\noindent Terlihat bahwa kata \textit{"booking"} berubah menjadi \textit{"book"}, \textit{"problems"} menjadi \textit{"problem"}, dan kata \textit{"minute"} terpotong menjadi \textit{"minut"}.
+
+\subsubsection{In [11] dan In [12]: Stopwords Removal dan Lemmatization (WordNet)}
+Sebagai alternatif yang lebih akurat, diterapkan lemmatisasi morfologis berbasis basis data WordNet:
+\begin{lstlisting}[style=pythonnb, caption={In [11]: Preprocessing dengan WordNet Lemmatizer}]
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+nltk.download('stopwords')
+from nltk.corpus import stopwords
+#from nltk.stem import PorterStemmer
+
+nltk.download('wordnet')
+from nltk.stem import WordNetLemmatizer
+
+df_text = df_resize['text'].astype(str)
+df_class = df_resize['airline_sentiment']
+lines = df_text.values.tolist()
+list_tokens_lemma = list()
+#porter = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+for line in lines:
+  line = line.replace("@VirginAmerica","")
+  line = line.replace("@united","")
+  tokens = word_tokenize(line)
+  # merubah tokens menjadi huruf kecil semua
+  tokens = [w.lower() for w in tokens]
+  tokens = [word for word in tokens if word.isalpha()]
+  # menghapus stop words
+  tokens = [word for word in tokens if not word in stopwords.words()]
+  # melakukan stemming
+  #tokens = [porter.stem(word) for word in tokens]
+  # melakukan lemmatization
+  tokens = [lemmatizer.lemmatize(word) for word in tokens]
+
+  list_tokens_lemma.append(tokens)
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Log unduhan wordnet}]
+[nltk_data] Downloading package punkt to /root/nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package stopwords to /root/nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to /root/nltk_data...
+\end{lstlisting}
+
+\noindent Hasil lematisasi pada baris indeks ke-103 ditampilkan melalui In [12]:
+\begin{lstlisting}[style=pythonnb, caption={In [12]: Menampilkan hasil lemmatisasi baris ke-103}]
+list_tokens_lemma[103]
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [12]: Hasil lemmatisasi indeks ke-103}]
+Out[12]: ['problem', 'flight', 'booking', 'problem', 'web', 'site', 'giving', 'error', 'contact', 'phone', 'phone', 'minute', 'wait']
+\end{lstlisting}
+
+\noindent Pada hasil lematisasi di atas, kata \textit{"minute"} dan \textit{"booking"} tetap utuh sebagai kata baku yang valid, tidak terpotong menjadi \textit{"minut"} seperti pada \textit{stemming}.
+
+\subsubsection{In [13], In [14], dan In [15]: Ekstraksi Fitur Bag of Words (BoW)}
+Token-token yang telah dilematisasi digabungkan kembali menjadi kalimat teks bersih (\texttt{new\_doc}) dan ditransformasikan menjadi matriks frekuensi kemunculan kata (\texttt{CountVectorizer}):
+\begin{lstlisting}[style=pythonnb, caption={In [13]: Transformasi fitur Bag of Words}]
+from sklearn.feature_extraction.text import CountVectorizer
+
+new_doc = list()
+#ambil dari hasil lemmatization misalnya
+for doc in list_tokens_lemma:
+  row = ' '.join(doc)
+  new_doc.append(row)
+
+vectorizer = CountVectorizer(max_features=1000)
+X_input_bow = vectorizer.fit_transform(new_doc)
+\end{lstlisting}
+
+\noindent Perbandingan antara daftar token (\texttt{list\_tokens\_lemma}) dan teks terstruktur (\texttt{new\_doc}) untuk 10 dokumen pertama diperiksa melalui In [14] dan In [15]:
+\begin{lstlisting}[style=pythonnb, caption={In [14] \& In [15]: Pengecekan 10 sampel dokumen}]
+list_tokens_lemma[:10]
+new_doc[:10]
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [14] \& Out [15]: Struktur list token vs string dokumen}]
+Out[14]: 
+[['added', 'commercial', 'experience', 'tacky'],
+ ['aggressive', 'blast', 'obnoxious', 'entertainment', 'guest', 'face', 'amp', 'recourse'],
+ ['big'],
+ ['pay', 'flight', 'seat', 'playing', 'flying'],
+ ['time', 'fly', 'vx', 'ear', 'worm', 'away'],
+ ['virginamerica'],
+ ['amazing', 'arrived', 'hour', 'early'],
+ ['lt', 'pretty', 'graphic', 'minimal', 'iconography'],
+ ['great', 'deal', 'trip', 'australia', 'amp', 'trip', 'p'],
+ ['virginmedia', 'flying', 'fabulous', 'seductive', 'sky', 'stress', 'away', 'travel', 'http']]
+
+Out[15]: 
+['added commercial experience tacky',
+ 'aggressive blast obnoxious entertainment guest face amp recourse',
+ 'big',
+ 'pay flight seat playing flying',
+ 'time fly vx ear worm away',
+ 'virginamerica',
+ 'amazing arrived hour early',
+ 'lt pretty graphic minimal iconography',
+ 'great deal trip australia amp trip p',
+ 'virginmedia flying fabulous seductive sky stress away travel http']
+\end{lstlisting}
+
+\subsubsection{In [16]: Pengecekan Kosakata dan Matriks Fitur BoW}
+\begin{lstlisting}[style=pythonnb, caption={In [16]: Memeriksa nama fitur, matriks array, dan dimensi BoW}]
+print(vectorizer.get_feature_names_out())
+print(X_input_bow.toarray())
+print(vectorizer.vocabulary_)
+print(X_input_bow.shape)
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [16]: Representasi matriks BoW}]
+['absolute' 'access' 'account' 'add' 'added' 'adding' 'additional'
+ 'address' 'advance' 'afford' 'agent' 'ago' 'ahead' 'air' 'aircraft'
+ 'airline' 'airport' 'amazing' 'america' 'americanair' 'amp' 'angry'
+ 'answer' 'answering' 'anxiety' 'apology' 'app' 'apparently' 'applied'
+ 'appreciate' 'appropriate' 'arrived' 'arrives' 'arriving' 'asap' 'ase'
+ ...
+ 'year' 'yes' 'yesterday' 'yo' 'york' 'yr']
+[[0 0 0 ... 0 0 0]
+ [0 0 0 ... 0 0 0]
+ ...
+ [0 0 0 ... 0 0 0]]
+{'added': 4, 'commercial': 148, 'experience': 274, 'tacky': 880, ...}
+(728, 1000)
+\end{lstlisting}
+
+\subsubsection{In [17] dan In [18]: Ekstraksi Fitur TF-IDF}
+Selanjutnya diekstraksi pembobotan \textit{Term Frequency-Inverse Document Frequency} (TF-IDF):
+\begin{lstlisting}[style=pythonnb, caption={In [17]: Transformasi fitur TF-IDF}]
+from sklearn.feature_extraction.text import TfidfVectorizer
+new_doc = list()
+# ambil dari hasil lemmatization misalnya
+for doc in list_tokens_lemma:
+  row = ' '.join(doc)
+  new_doc.append(row)
+
+tfidf_vectorizer = TfidfVectorizer(max_features=1000)
+X_input_tfidf = tfidf_vectorizer.fit_transform(new_doc)
+\end{lstlisting}
+
+\noindent Pengecekan matriks pembobotan TF-IDF dilakukan melalui In [18]:
+\begin{lstlisting}[style=pythonnb, caption={In [18]: Memeriksa matriks TF-IDF}]
+print(tfidf_vectorizer.get_feature_names_out())
+print(X_input_tfidf.toarray())
+print(tfidf_vectorizer.vocabulary_)
+print(X_input_tfidf.shape)
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [18]: Nilai bobot desimal dan dimensi TF-IDF}]
+['absolute' 'access' 'account' 'add' 'added' 'adding' 'additional'
+ 'address' 'advance' 'afford' 'agent' 'ago' 'ahead' 'air' 'aircraft'
+ ...
+ 'year' 'yes' 'yesterday' 'yo' 'york' 'yr']
+[[0.         0.         0.         ... 0.         0.         0.        ]
+ [0.         0.         0.         ... 0.         0.         0.        ]
+ ...
+ [0.         0.         0.         ... 0.         0.         0.        ]]
+{'added': 4, 'commercial': 148, 'experience': 274, ...}
+(728, 1000)
+\end{lstlisting}
+
+\subsubsection{In [19]: Visualisasi Distribusi Kelas Sentimen (Pie Chart)}
+Distribusi kelas sentimen pada dataset tereduksi divisualisasikan dengan diagram lingkaran:
+\begin{lstlisting}[style=pythonnb, caption={In [19]: Pembuatan diagram pie distribusi sentimen}]
+import matplotlib.pyplot as plt
+
+data = df_resize['airline_sentiment'].value_counts()
+data.plot(kind='pie',autopct='%.2f%%')
+plt.show()
+\end{lstlisting}
+
+\noindent Grafik diagram pie hasil eksekusi In [19] disajikan pada Gambar \ref{fig:tugas1_pie_nb}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{../images/tugas1_pie.png}
+    \caption{Visualisasi diagram pie distribusi sentimen pada In [19] (Tugas 1).}
+    \label{fig:tugas1_pie_nb}
+\end{figure}
+
+\noindent Diagram menunjukkan bahwa sentimen negatif mendominasi sebesar 70,60\% (514 ulasan), sedangkan sentimen positif mencakup 29,40\% (214 ulasan).
+
+\subsubsection{In [20] dan In [21]: Model MLP + Bag of Words (BoW)}
+Model jaringan saraf tiruan \textit{Multi-Layer Perceptron} dilatih menggunakan fitur BoW dengan pembagian data uji 30\% (\texttt{random\_state=42}):
+\begin{lstlisting}[style=pythonnb, caption={In [20]: Pelatihan dan evaluasi MLP + BoW}]
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.neural_network import MLPClassifier
+import numpy as np
+
+
+# get X and y
+df_X = X_input_bow
+df_y = df_resize['airline_sentiment']
+
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+
+#mulai learning
+model=MLPClassifier(max_iter=1000)
+#model=MLPClassifier(max_iter=1000, random_state=42, activation='logistic')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred, average='macro'))
+print('Recall ',recall_score(y_test, y_pred, average='macro'))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+
+from sklearn.metrics import f1_score
+\end{lstlisting}
+
+\noindent Evaluasi nilai $F_1\text{-score}$ makro dan dimensi fitur dihitung pada In [21]:
+\begin{lstlisting}[style=pythonnb, caption={In [21]: Perhitungan F1-score dan dimensi fitur BoW}]
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+df_X.shape
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [20] \& In [21]: Evaluasi MLP + BoW pada notebook}]
+Accuracy  0.821917808219178
+Precision  0.7910354845403611
+Recall  0.7777777777777777
+Confusion matrix  [[136  17]
+ [ 22  44]]
+F1  0.7837557282831606
+Out[21]: (728, 1000)
+\end{lstlisting}
+
+\subsubsection{In [22]: Model MLP + TF-IDF}
+Pada konfigurasi ini, model MLP dilatih menggunakan representasi pembobotan TF-IDF:
+\begin{lstlisting}[style=pythonnb, caption={In [22]: Pelatihan dan evaluasi MLP + TF-IDF}]
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.neural_network import MLPClassifier
+
+
+# get X and y
+df_X = X_input_tfidf
+df_y = df_resize['airline_sentiment']
+
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+
+#mulai learning
+model=MLPClassifier(max_iter=1000)
+#model=MLPClassifier(max_iter=1000, random_state=42, activation='logistic')
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+
+from sklearn.metrics import f1_score
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [22]: Evaluasi MLP + TF-IDF pada notebook}]
+Accuracy  0.8447488584474886
+Precision  0.7758620689655172
+Recall  0.6818181818181818
+Confusion matrix  [[140  13]
+ [ 21  45]]
+F1  0.8087630984179166
+\end{lstlisting}
+
+\subsubsection{In [23]: Model Decision Tree (DT) + Bag of Words (BoW)}
+Model pohon keputusan dievaluasi menggunakan fitur Bag of Words:
+\begin{lstlisting}[style=pythonnb, caption={In [23]: Pelatihan dan evaluasi Decision Tree + BoW}]
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.tree import DecisionTreeClassifier
+
+
+# get X and y
+df_X = X_input_bow
+df_y = df_resize['airline_sentiment']
+
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+
+
+#mulai learning
+model=DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+
+from sklearn.metrics import f1_score
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [23]: Evaluasi Decision Tree + BoW pada notebook}]
+Accuracy  0.7168949771689498
+Precision  0.5227272727272727
+Recall  0.696969696969697
+Confusion matrix  [[111  42]
+ [ 20  46]]
+F1  0.6895463691238339
+\end{lstlisting}
+
+\subsubsection{In [24]: Model Decision Tree (DT) + TF-IDF}
+Konfigurasi keempat mengevaluasi model Decision Tree dengan fitur TF-IDF:
+\begin{lstlisting}[style=pythonnb, caption={In [24]: Pelatihan dan evaluasi Decision Tree + TF-IDF}]
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import confusion_matrix
+
+from imblearn.metrics import sensitivity_specificity_support
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.tree import DecisionTreeClassifier
+
+
+# get X and y
+df_X = X_input_tfidf
+df_y = df_resize['airline_sentiment']
+
+#hold out, dibagi menjadi training dan testing set
+X_train, X_test, y_train, y_test = train_test_split(df_X, df_y, test_size=0.3, random_state=42)
+
+#label encoding for y
+le = LabelEncoder()
+le.fit(y_train)
+y_train=le.transform(y_train)
+y_test=le.fit_transform(y_test)
+
+
+#mulai learning
+model=DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print('Accuracy ',accuracy_score(y_test, y_pred))
+print('Precision ',precision_score(y_test, y_pred))
+print('Recall ',recall_score(y_test, y_pred))
+print('Confusion matrix ', confusion_matrix(y_test, y_pred))
+# plot_confusion_matrix(model, X_test, y_test, cmap=plt.cm.Blues)
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=np.unique(y_test))
+# plt.show()
+disp.plot(cmap=plt.cm.Blues)
+
+from sklearn.metrics import f1_score
+print('F1 ',f1_score(y_test, y_pred, average='macro'))
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Output In [24]: Evaluasi Decision Tree + TF-IDF pada notebook}]
+Accuracy  0.6986301369863014
+Precision  0.5
+Recall  0.6212121212121212
+Confusion matrix  [[112  41]
+ [ 25  41]]
+F1  0.6632339235787512
+\end{lstlisting}
+
+\subsubsection{Rekapitulasi Kinerja dan Matriks Konfusi Tugas 1}
+Tabel \ref{tab:tugas1_summary} merangkum perbandingan metrik kinerja keempat model pada Tugas 1 persis sesuai hasil eksekusi notebook.
+
+\begin{table}[H]
+    \centering
+    \caption{Perbandingan Metrik Evaluasi Kinerja pada Tugas 1.}
+    \label{tab:tugas1_summary}
+    \begin{tabular}{l l c c c c}
+        \toprule
+        \textbf{Model Klasifikasi} & \textbf{Ekstraksi Fitur} & \textbf{Akurasi} & \textbf{Presisi} & \textbf{Recall} & \textbf{$F_1$-Score (Macro)} \\
+        \midrule
+        MLP Classifier & BoW    & 0,8219 & 0,7910 & 0,7778 & 0,7838 \\
+        \textbf{MLP Classifier} & \textbf{TF-IDF} & \textbf{0,8447} & \textbf{0,7759} & \textbf{0,6818} & \textbf{0,8088} \\
+        Decision Tree  & BoW    & 0,7169 & 0,5227 & 0,6970 & 0,6895 \\
+        Decision Tree  & TF-IDF & 0,6986 & 0,5000 & 0,6212 & 0,6632 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent Tampilan matriks konfusi grafis untuk keempat model disajikan pada Gambar \ref{fig:cm_mlp_bow} hingga \ref{fig:cm_dt_tfidf}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../images/tugas1_cm_mlp_bow.png}
+        \caption{Matriks Konfusi: MLP + BoW.}
+        \label{fig:cm_mlp_bow}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../images/tugas1_cm_mlp_tfidf.png}
+        \caption{Matriks Konfusi: MLP + TF-IDF.}
+        \label{fig:cm_mlp_tfidf}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../images/tugas1_cm_dt_bow.png}
+        \caption{Matriks Konfusi: DT + BoW.}
+        \label{fig:cm_dt_bow}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../images/tugas1_cm_dt_tfidf.png}
+        \caption{Matriks Konfusi: DT + TF-IDF.}
+        \label{fig:cm_dt_tfidf}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{In [25] dan In [26]: Word Cloud dan String Korpus}
+Representasi grafis frekuensi kata ulasan penerbangan dibuat menggunakan modul \texttt{WordCloud}:
+\begin{lstlisting}[style=pythonnb, caption={In [25]: Pembuatan grafik Word Cloud}]
+from wordcloud import WordCloud
+
+text = ' '.join(new_doc)
+wordcloud = WordCloud(width = 800, height = 800, background_color="white")
+wordcloud = wordcloud.generate_from_text(text)
+# Display the generated image:
+plt.figure(figsize=(8, 8), dpi=100)
+plt.imshow(wordcloud, interpolation='bilinear')
+plt.axis("off")
+plt.show()
+\end{lstlisting}
+
+\noindent Tampilan grafis \textit{Word Cloud} disajikan pada Gambar \ref{fig:tugas1_wordcloud_nb}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../images/tugas1_wordcloud.png}
+    \caption{Visualisasi \textit{Word Cloud} dataset ulasan maskapai pada In [25] (Tugas 1).}
+    \label{fig:tugas1_wordcloud_nb}
+\end{figure}
+
+\noindent Terakhir, sel In [26] menampilkan variabel string korpus gabungan \texttt{text}:
+\begin{lstlisting}[style=pythonnb, caption={In [26]: Menampilkan teks korpus gabungan}]
+text
+\end{lstlisting}
+\begin{lstlisting}[style=outputnb, caption={Out [26]: Cuplikan awal string korpus ulasan maskapai}]
+Out[26]: 'added commercial experience tacky aggressive blast obnoxious
+entertainment guest face amp recourse big pay flight seat playing flying
+time fly vx ear worm away virginamerica amazing arrived hour early lt
+pretty graphic minimal iconography great deal trip australia amp trip p
+virginmedia flying fabulous seductive sky stress away travel http
+schedule excited cross country flight lax mco heard great thing virgin
+america flew nyc sfo week fully seat due large gentleman side flying
+amazingly awesome fly fare time carrier seat available select love
+graphic http love hipster innovation feel brand guy messed seating
+reserved seating friend guy gave seat away free internet status match
+program applied week called emailed response happened ur vegan food
+option ur site eat hr fail amazing cold air vent noair worstflightever
+roasted sfotobos bked cool birthday trip add elevate entered middle
+flight booking problem left expensive headphone flight iad lax today
+seat answering amp f number lax awaiting return phone call prefer
+online option great news america start flight hawaii year http ...'
+\end{lstlisting}
+
+\newpage
+\section{Tugas dan Analisis (Tugas 2)}
+
+\subsection{Deskripsi Tugas 2 dan Pemilihan Dataset Baru}
+Pada bagian akhir praktikum (halaman 27 dokumen panduan), diberikan instruksi Tugas 2:
+\begin{quote}
+    \textit{"Silahkan mencari dataset lain. Dari dataset tersebut, ambil 1000 baris saja untuk mempercepat komputasi. Dengan menggunakan kombinasi antara BOW atau TF-IDF, pasangkan dengan model klasifikasi, seperti MLP, DT, RF, LR, AdaBoost, dll. Tampilkan hasilnya, dan pilih kombinasi terbaik (feature extraction method + classifier)."}
+\end{quote}
+
+Untuk memenuhi tugas ini secara komprehensif, dipilih dataset ulasan film bioskop \textbf{IMDB Movie Reviews} (\texttt{IMDB\_small\_size.csv}) yang juga direkomendasikan pada catatan kode baris pertama praktikum. Diambil tepat 1000 baris sampel pertama (\texttt{iloc[:1000]}) untuk efisiensi komputasi.
+
+\subsection{Eksplorasi Data dan Pra-pemrosesan Teks Dataset IMDB}
+Dataset 1000 ulasan film IMDB memiliki distribusi sentimen biner yang sangat seimbang:
+\begin{itemize}
+    \item Kelas \textit{Positive}: 501 sampel (50,10\%)
+    \item Kelas \textit{Negative}: 499 sampel (49,90\%)
+\end{itemize}
+Visualisasi distribusi persentase sentimen disajikan pada Gambar \ref{fig:tugas2_pie}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{../images/tugas2_pie.png}
+    \caption{Distribusi persentase kelas sentimen pada dataset IMDB 1000 sampel (Tugas 2).}
+    \label{fig:tugas2_pie}
+\end{figure}
+
+Tahapan pra-pemrosesan teks disesuaikan untuk menangani karakteristik ulasan film yang memuat tag format web:
+\begin{enumerate}
+    \item Menghapus tag markup HTML (\texttt{<br />}) menggunakan modul ekspresi reguler (\texttt{re.sub(r'<.*?>', ' ', text)}).
+    \item Tokenisasi kata dan penyeragaman huruf kecil (\textit{case folding}).
+    \item Penyaringan hanya karakter alfabet (\texttt{word.isalpha()}).
+    \item Penghapusan \textit{stopwords} bahasa Inggris berbasis kamus resmi NLTK.
+    \item Lematisasi leksikal menggunakan \texttt{WordNetLemmatizer()}.
+\end{enumerate}
+
+\noindent Teks ulasan film yang telah dibersihkan kemudian divisualisasikan menggunakan \textit{Word Cloud} pada Gambar \ref{fig:tugas2_wordcloud}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../images/tugas2_wordcloud.png}
+    \caption{Visualisasi \textit{Word Cloud} ulasan film pada dataset IMDB (Tugas 2).}
+    \label{fig:tugas2_wordcloud}
+\end{figure}
+
+\noindent Kata-kata kunci yang mendominasi ulasan film mencakup istilah \texttt{movie}, \texttt{film}, \texttt{one}, \texttt{character}, \texttt{story}, \texttt{time}, \texttt{good}, \texttt{make}, dan \texttt{see}.
+
+\subsection{Eksperimen 12 Kombinasi Fitur dan Model Klasifikasi}
+Korpus ulasan film diekstraksi ke dalam dua representasi fitur dengan batasan 1000 fitur teratas:
+\begin{enumerate}
+    \item \textbf{Bag of Words (BoW):} \texttt{CountVectorizer(max\_features=1000)}.
+    \item \textbf{TF-IDF:} \texttt{TfidfVectorizer(max\_features=1000)}.
+\end{enumerate}
+
+Data dibagi menggunakan skema \textit{hold-out} 70\% pelatihan (700 ulasan) dan 30\% pengujian (300 ulasan) dengan \texttt{random\_state=42}. Enam algoritma klasifikasi diimplementasikan:
+\begin{enumerate}
+    \item \textbf{Logistic Regression (LR):} Model linier berbasis logistik.
+    \item \textbf{Decision Tree (DT):} Model partisi pohon keputusan tunggal.
+    \item \textbf{Random Forest (RF):} Model ansambel \textit{bagging} (100 estimator pohon).
+    \item \textbf{AdaBoost Classifier:} Model ansambel peningkat pembelajar lemah (\textit{boosting}).
+    \item \textbf{Multinomial Naive Bayes (MNB):} Pengklasifikasi probabilistik frekuensi diskrit.
+    \item \textbf{Multi-Layer Perceptron (MLP):} Jaringan saraf tiruan maju (\textit{max\_iter=1000}).
+\end{enumerate}
+
+Setiap model dipasangkan dengan fitur BoW dan TF-IDF, menghasilkan 12 skenario pengujian komparatif. Hasil evaluasi lengkap disajikan pada Tabel \ref{tab:tugas2_results} dan perbandingan grafisnya pada Gambar \ref{fig:tugas2_comparison}.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil Evaluasi Kinerja 12 Kombinasi Fitur dan Model pada Dataset IMDB (Tugas 2).}
+    \label{tab:tugas2_results}
+    \small
+    \begin{tabular}{l l c c c c}
+        \toprule
+        \textbf{Model Klasifikasi} & \textbf{Ekstraksi Fitur} & \textbf{Akurasi} & \textbf{Presisi} & \textbf{Recall} & \textbf{$F_1$-Score (Macro)} \\
+        \midrule
+        Logistic Regression & BoW    & 0,7900 & 0,7896 & 0,7911 & 0,7896 \\
+        Logistic Regression & TF-IDF & 0,8100 & 0,8128 & 0,8136 & 0,8100 \\
+        Decision Tree       & BoW    & 0,6600 & 0,6584 & 0,6587 & 0,6585 \\
+        Decision Tree       & TF-IDF & 0,6567 & 0,6546 & 0,6541 & 0,6543 \\
+        Random Forest       & BoW    & 0,7700 & 0,7696 & 0,7710 & 0,7696 \\
+        Random Forest       & TF-IDF & 0,7967 & 0,7962 & 0,7978 & 0,7963 \\
+        AdaBoost            & BoW    & 0,7567 & 0,7678 & 0,7635 & 0,7563 \\
+        AdaBoost            & TF-IDF & 0,7467 & 0,7517 & 0,7512 & 0,7467 \\
+        Multinomial NB      & BoW    & 0,8100 & 0,8090 & 0,8087 & 0,8089 \\
+        \textbf{Multinomial NB} & \textbf{TF-IDF} & \textbf{0,8233} & \textbf{0,8229} & \textbf{0,8246} & \textbf{0,8230} \\
+        MLP Classifier      & BoW    & 0,7933 & 0,7942 & 0,7957 & 0,7932 \\
+        MLP Classifier      & TF-IDF & 0,7867 & 0,7899 & 0,7904 & 0,7867 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../images/tugas2_model_comparison.png}
+    \caption{Grafik perbandingan metrik Akurasi dan $F_1$-Score antara BoW dan TF-IDF (Tugas 2).}
+    \label{fig:tugas2_comparison}
+\end{figure}
+
+\subsection{Analisis dan Pemilihan Kombinasi Terbaik Tugas 2}
+Berdasarkan data empiris pada Tabel \ref{tab:tugas2_results} dan Gambar \ref{fig:tugas2_comparison}:
+\begin{enumerate}
+    \item \textbf{Kombinasi Terbaik:} Kombinasi yang berhasil mencapai performa tertinggi adalah \textbf{Multinomial Naive Bayes (MNB) + TF-IDF}, dengan perolehan:
+    \begin{itemize}
+        \item \textbf{Akurasi:} $82,33\%$
+        \item \textbf{Presisi:} $82,29\%$
+        \item \textbf{Recall:} $82,46\%$
+        \item \textbf{$F_1$-Score:} $82,30\%$
+    \end{itemize}
+    Hal ini membuktikan bahwa asumsi independensi fitur bersyarat pada model probabilistik Bayes bekerja dengan sangat efektif pada korpus teks berdimensi tinggi berskala 1000 sampel.
+
+    \item \textbf{Keberhasilan Model Linier:} Posisi kedua terbaik diraih oleh \textbf{Logistic Regression + TF-IDF} dengan akurasi $81,00\%$ dan $F_1\text{-score}$ $81,00\%$, sebanding dengan \textbf{Multinomial NB + BoW} ($81,00\%$). Model linier terbukti sangat andal dalam memetakan batas keputusan margin pemisahan pada ruang vektor berdimensi tinggi.
+
+    \item \textbf{Analisis Pohon Keputusan vs Ansambel:} Sama seperti temuan pada Tugas 1, \textbf{Decision Tree} tunggal mencatatkan performa terendah ($66,00\%$ pada BoW dan $65,67\%$ pada TF-IDF). Namun, saat model pohon digabungkan menjadi ansambel \textbf{Random Forest}, akurasi melonjak tajam menjadi $79,67\%$ pada TF-IDF, membuktikan kemampuan teknik \textit{bagging} dalam mengatasi varians partisi ortogonal pohon.
+
+    \item \textbf{Dampak Positif Pembobotan TF-IDF:} Pembobotan TF-IDF secara konsisten meningkatkan kinerja mayoritas algoritma (Multinomial NB, Logistic Regression, dan Random Forest) karena mampu mereduksi kata-kata umum seperti \textit{"movie"} atau \textit{"film"} dan meningkatkan bobot istilah sentimen yang kuat (\textit{"excellent"}, \textit{"boring"}, \textit{"worst"}).
+\end{enumerate}
+
+\noindent Matriks konfusi dari kombinasi terbaik (\textbf{Multinomial Naive Bayes + TF-IDF}) disajikan pada Gambar \ref{fig:tugas2_cm_best}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{../images/tugas2_cm_best.png}
+    \caption{Matriks Konfusi kombinasi terbaik: Multinomial Naive Bayes + TF-IDF (Tugas 2).}
+    \label{fig:tugas2_cm_best}
+\end{figure}
+
+\noindent Dari total 300 data uji IMDB, model berhasil mengklasifikasikan 121 ulasan negatif dengan benar dan 126 ulasan positif dengan benar, dengan tingkat kesalahan yang sangat rendah dan seimbang di kedua kelas (28 false positive dan 25 false negative).
 
 \newpage
 \section{Kesimpulan}
+Berdasarkan serangkaian implementasi, pengujian eksperimental, dan analisis komparatif yang telah dilakukan, dapat ditarik beberapa kesimpulan pokok sebagai berikut:
+\begin{enumerate}
+    \item Klasifikasi teks (\textit{text classification}) dan analisis sentimen (\textit{sentiment analysis}) memerlukan alur pra-pemrosesan yang disiplin, meliputi pembersihan derau, tokenisasi kata, penyeragaman huruf kecil, pemfilteran karakter non-alfabet, dan penghapusan kata umum (\textit{stopwords}). Normalisasi morfologi kata menggunakan \textit{WordNet Lemmatizer} terbukti lebih akurat dibandingkan \textit{Porter Stemmer} karena menghasilkan kata dasar kamus yang baku secara semantik tanpa pemotongan kata kasar.
+    \item Metode ekstraksi fitur \textit{Term Frequency-Inverse Document Frequency} (TF-IDF) secara umum menghasilkan representasi ruang vektor yang lebih informatif dibandingkan \textit{Bag of Words} (BoW). Pembobotan TF-IDF berhasil mendiskon pengaruh kata-kata umum berfrekuensi tinggi dan memprioritaskan kata-kata bernilai sentimen diskriminatif.
+    \item Pada eksperimen Tugas 1 (dataset \textit{Twitter Airline Sentiment}), seluruh kode dan keluaran telah disesuaikan secara presisi dengan notebook praktikum. Model \textbf{Multi-Layer Perceptron (MLP) dengan fitur TF-IDF} menghasilkan kinerja tertinggi dengan Akurasi sebesar $\mathbf{84,47\%}$, Presisi $77,59\%$, \textit{Recall} $68,18\%$, dan $F_1\text{-Score}$ makro sebesar $\mathbf{80,88\%}$, mengungguli model Decision Tree ($69,86\%$). Jaringan saraf tiruan MLP terbukti sangat tangguh dalam mempelajari bobot kontinu pada matriks teks yang renggang.
+    \item Visualisasi \textit{Word Cloud} pada Tugas 1 berhasil mengungkap kata-kata kunci keluhan operasional maskapai penerbangan, seperti \textit{flight, phone, time, service, wait, minute,} dan \textit{delayed}.
+    \item Pada eksperimen eksplorasi Tugas 2 (dataset ulasan film \textit{IMDB Movie Reviews} 1000 baris dengan 12 kombinasi pengujian), kombinasi terbaik yang terpilih adalah \textbf{Multinomial Naive Bayes (MNB) dipadukan dengan fitur TF-IDF}, yang mencapai Akurasi sebesar $\mathbf{82,33\%}$, Presisi $\mathbf{82,29\%}$, \textit{Recall} $\mathbf{82,46\%}$, dan $F_1\text{-Score}$ sebesar $\mathbf{82,30\%}$, disusul ketat oleh \textbf{Logistic Regression + TF-IDF} dengan akurasi $81,00\%$.
+    \item Algoritma pohon keputusan tunggal (\textit{Decision Tree}) menunjukkan performa terendah pada klasifikasi data teks di kedua tugas praktikum karena sifat partisi ortogonalnya yang rentan mengalami \textit{overfitting} pada fitur kata yang terisolasi. Namun, penggunaan model ansambel \textit{Random Forest} mampu meningkatkan akurasi secara signifikan hingga mencapai $79,67\%$.
+\end{enumerate}
+
 \newpage
 \renewcommand{\refname}{\section{Daftar Pustaka}}
 \bibliographystyle{IEEEtran}
 \bibliography{ref}
+
 \end{document}
