@@ -2,127 +2,575 @@
 \usepackage[a4paper, margin=3cm]{geometry}
 \usepackage{graphicx}
 \usepackage{setspace}
-% \usepackage{times}
 \usepackage{ragged2e}
-\usepackage{graphicx}
 \usepackage{titling}
-\usepackage{geometry}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{float}
 \usepackage{hyperref}
 \usepackage{indentfirst}
-\usepackage{setspace}
-% \usepackage[natbibapa]{apacite}
-% \usepackage{natbib}
 \usepackage{chngcntr}
 \usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
 
 \renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
 \renewcommand\thesection{\Alph{section}}
 
-\definecolor{codebg}{RGB}{255,255,255}   % background putih seperti sel Jupyter
+\definecolor{codebg}{RGB}{250,250,250}
 \definecolor{codetext}{RGB}{0,0,0}
 \definecolor{linenumcol}{RGB}{128,128,128}
-\definecolor{pykw}{RGB}{0,128,0}         % keyword (def, if, for, import, dll) - hijau
-\definecolor{pystr}{RGB}{186,33,33}      % string - merah kecoklatan
-\definecolor{commentcol}{RGB}{64,128,128}% comment - abu kebiruan
-\definecolor{pyfunc}{RGB}{0,0,255}       % fungsi/built-in - biru
-\definecolor{pyconst}{RGB}{0,128,0}      % True/False/None - hijau (sama seperti keyword)
-\definecolor{pyvar}{RGB}{150,0,150}      % variabel khusus (opsional)
+\definecolor{pykw}{RGB}{0,128,0}
+\definecolor{pystr}{RGB}{186,33,33}
+\definecolor{commentcol}{RGB}{64,128,128}
+\definecolor{pyfunc}{RGB}{0,0,255}
+\definecolor{pyconst}{RGB}{0,128,0}
 
 \lstdefinestyle{pythonnb}{
     backgroundcolor=\color{codebg},
-    basicstyle=\ttfamily\small\color{codetext},
+    basicstyle=\ttfamily\scriptsize\color{codetext},
     breaklines=true,
     breakatwhitespace=true,
     tabsize=4,
     showstringspaces=false,
     numbers=left,
     numberstyle=\tiny\color{linenumcol},
-    numbersep=10pt,
+    numbersep=8pt,
     frame=single,
-    rulecolor=\color{gray!40},
-    framesep=5pt,
-    xleftmargin=18pt,
-    % Bahasa Python
+    rulecolor=\color{gray!30},
+    framesep=4pt,
+    xleftmargin=14pt,
     language=Python,
     morekeywords={self, as, with, lambda, yield, async, await},
     keywordstyle=\color{pykw}\bfseries,
-    % String (merah kecoklatan)
     stringstyle=\color{pystr},
-    % Comment (abu kebiruan, italic)
     commentstyle=\color{commentcol}\itshape,
-    % Fungsi / built-in umum (biru)
     emph={print, len, range, int, str, float, type, open, input, list, dict, set, tuple, sum, min, max, sorted, enumerate, zip, map, filter, isinstance},
     emphstyle=\color{pyfunc},
-    % Konstanta True/False/None (hijau, bold)
     emph={[2]True, False, None},
     emphstyle={[2]\color{pyconst}\bfseries},
 }
-\usepackage{chngcntr}
+
+\lstdefinestyle{outputnb}{
+    backgroundcolor=\color{gray!8},
+    basicstyle=\ttfamily\scriptsize\color{black},
+    breaklines=true,
+    breakatwhitespace=false,
+    tabsize=4,
+    showstringspaces=false,
+    numbers=none,
+    frame=single,
+    rulecolor=\color{gray!30},
+    framesep=4pt,
+    xleftmargin=14pt,
+}
 
 \begin{document}
-
-
 
 \begin{titlepage}
     \centering
     \onehalfspacing
+    \pagenumbering{gobble}
     
     % Judul
-    { \textbf{LAPORAN PRAKTIKUM}}\\[0.3cm]
-    { \textbf{PRAKTIKUM PENAMBANGAN DATA}}\\[0.3cm]
-    { \textbf{PERTEMUAN 1}}\\[0.3cm]
-    { \textbf{NUMPY DAN PANDAS}} \\[1.5cm]
+    {\Large \textbf{LAPORAN PRAKTIKUM}}\\[0.3cm]
+    {\Large \textbf{PRAKTIKUM PENAMBANGAN DATA}}\\[0.3cm]
+    {\Large \textbf{PERTEMUAN 13}}\\[0.3cm]
+    {\Large \textbf{MODEL DEPLOYMENT: FLASK DAN STREAMLIT}} \\[1.2cm]
     
-    % Logo (ganti ugm.png dengan nama file logo kamu)
-    \includegraphics[height=7cm]{../images/ugm.png}
+    % Logo
+    \includegraphics[height=6.5cm]{../images/ugm.png}
+    \\[1.2cm]
     
     % Identitas
     \begin{center}
-Disusun oleh:\\[0.3cm]
-\end{center}
-
-\begin{center}
-    \begin{tabular}{l c l}
-        Nama & : & Hanan Fijananto \\
-        NIM & : & 24/538946/SV/24555 \\
-        Kelas & : & A2\\ 
-        Dosen Pengampu & : & Dr.Imam Fahrurrozi, S.T., M.Cs.
-    \end{tabular}
-\end{center}
-
-
+        \textbf{Disusun oleh:}\\[0.3cm]
+        \begin{tabular}{l c l}
+            Nama & : & Hanan Fijananto \\
+            NIM & : & 24/538946/SV/24555 \\
+            Kelas & : & A2\\ 
+            Dosen Pengampu & : & Dr. Imam Fahrurrozi, S.T., M.Cs.
+        \end{tabular}
+    \end{center}
     
-    \vspace{1.5cm}
+    \vspace{1.2cm}
     
-    % Footer bawah
-    { \textbf{PROGRAM STUDI D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK}}\\[0.3cm]
-    { \textbf{DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA}}\\[0.3cm]
-    { \textbf{SEKOLAH VOKASI}}\\[0.3cm]
-    { \textbf{UNIVERSITAS GADJAH MADA}}\\[0.3cm]
-    { \textbf{YOGYAKARTA}}\\[0.3cm]
+    % Footer
+    {\textbf{PROGRAM STUDI D-IV TEKNOLOGI REKAYASA PERANGKAT LUNAK}}\\[0.2cm]
+    {\textbf{DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA}}\\[0.2cm]
+    {\textbf{SEKOLAH VOKASI}}\\[0.2cm]
+    {\textbf{UNIVERSITAS GADJAH MADA}}\\[0.2cm]
+    {\textbf{YOGYAKARTA}}\\[0.2cm]
     {\textbf{2026}}
     
 \end{titlepage}
 
-\doublespacing 
+\newpage
+\pagenumbering{arabic}
+\onehalfspacing
 
 \section{Tujuan}
+Tujuan dari pelaksanaan praktikum mengenai \textit{Model Deployment} menggunakan \textit{framework} Flask dan Streamlit ini adalah sebagai berikut:
 \begin{enumerate}
-    \item 
+    \item Memahami konsep dasar \textit{model deployment} sebagai tahapan akhir dalam siklus hidup penambangan data (\textit{data mining lifecycle}).
+    \item Mampu melakukan proses serialisasi (penyimpanan) dan deserialisasi (pemuatan kembali) model \textit{machine learning} menggunakan pustaka \texttt{joblib} atau \texttt{pickle}.
+    \item Mampu membangun layanan web (\textit{web service}) berbasis skema \textit{client-server} menggunakan \textit{framework} Flask serta mengintegrasikan model terlatih ke dalam \textit{endpoint} prediksi.
+    \item Memahami perbedaan paradigma pengembangan dan arsitektur antara \textit{web service} (Flask) dan aplikasi data interaktif (\textit{data application}) berbasis Streamlit.
+    \item Mampu membangun antarmuka web interaktif berbasis Python menggunakan komponen tata letak, \textit{widget} input, manajemen \textit{session state}, dan mekanisme \textit{caching} pada Streamlit untuk melakukan prediksi secara visual.
 \end{enumerate}
+
 \section{Dasar Teori}
+
+\subsection{Siklus Pengembangan dan Deployment Model Machine Learning}
+Pengembangan model \textit{machine learning} merupakan siklus berkelanjutan (\textit{machine learning pipeline}) yang dimulai dari perumusan masalah, pengumpulan serta prapemrosesan data, pelatihan dan evaluasi model, hingga tahap penerapan (\textit{model deployment}) \cite{han2022data}. Tanpa proses \textit{deployment}, model yang telah dilatih dengan akurasi tinggi hanya bersifat statis di lingkungan lokal pengembang dan belum dapat dimanfaatkan oleh pengguna akhir maupun sistem eksternal \cite{kreuzberger2023mlops}. Pada tahap ini, model diubah menjadi layanan aktif yang siap menerima data masukan baru dan menghasilkan keluaran prediksi secara waktu nyata (\textit{real-time}).
+
+\subsection{Serialisasi dan Deserialisasi Model (Pickle dan Joblib)}
+Objek model \textit{machine learning} yang dilatih di dalam memori utama (RAM) akan terhapus apabila eksekusi program dihentikan, sehingga diperlukan mekanisme persistensi ke dalam berkas fisik melalui proses serialisasi \cite{vanrossum2009python}. Di ekosistem Python dan Scikit-Learn, serialisasi umumnya dilakukan menggunakan pustaka \texttt{pickle} atau \texttt{joblib} untuk menyimpan bobot serta struktur model ke format biner (misalnya ekstensi \texttt{.pkl} atau \texttt{.model}), yang kemudian dapat dimuat kembali (\textit{deserialization}) oleh server aplikasi tanpa perlu melatih ulang model setiap kali permintaan inferensi masuk \cite{pedregosa2011scikit}.
+
+\subsection{Framework Flask dan Arsitektur Client-Server}
+Flask adalah \textit{micro-web framework} berbahasa Python yang ringan dan fleksibel karena tidak memaksakan ketergantungan pada pustaka tertentu seperti ORM bawaan \cite{grinberg2018flask}. Dalam skema \textit{deployment client-server}, Flask bertindak sebagai \textit{web service} yang menyediakan alamat URL (\textit{API endpoint}) untuk menjembatani komunikasi antara klien dan logika inferensi Python, di mana server menerima permintaan HTTP (\textit{request}), memuat model terserialisasi, memproses prediksi, dan mengembalikan respons dalam format JSON maupun halaman HTML \cite{pallets2024flask}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{../images/modul_p13/p3_1_Image1536.png}
+    \caption{Skema alur data \textit{client-server} pada \textit{deployment} model menggunakan Flask.}
+    \label{fig:flask_arch}
+\end{figure}
+
+\subsection{Framework Streamlit dan Arsitektur Script Rerun}
+Streamlit adalah \textit{framework} Python sumber terbuka yang dirancang khusus bagi praktisi \textit{data science} untuk membangun aplikasi web dan dasbor data interaktif secara cepat tanpa perlu menulis kode \textit{front-end} HTML, CSS, maupun JavaScript secara manual \cite{khorasani2022streamlit}. Secara arsitektural, Streamlit menerapkan model \textit{script rerun} yang mengeksekusi ulang seluruh skrip Python dari atas ke bawah setiap kali pengguna berinteraksi dengan \textit{widget}, sehingga disediakan fitur \texttt{st.session\_state} untuk menjaga persistensi nilai variabel serta dekorator \texttt{@st.cache\_resource} untuk mengoptimalkan pemuatan objek berat seperti model \textit{machine learning} \cite{streamlit2024docs}.
+
+\subsection{Perbandingan Paradigma Flask dan Streamlit}
+Meskipun Flask dan Streamlit sama-sama berfungsi menyajikan model \textit{machine learning} berbasis web dengan Python, keduanya memiliki filosofi perancangan serta target penggunaan yang berbeda secara mendasar \cite{grinberg2018flask, khorasani2022streamlit}. Flask memberikan kendali penuh atas \textit{routing} URL dan siklus \textit{request-response} sehingga ideal untuk layanan API produksi skala besar, sedangkan Streamlit memprioritaskan kecepatan pembuatan prototipe dan dasbor analitik bagi pengguna akhir. Ringkasan perbedaan kedua \textit{framework} disajikan pada Tabel \ref{tab:flask_vs_streamlit}.
+
+\begin{table}[H]
+    \centering
+    \caption{Perbandingan Paradigma dan Arsitektur Flask vs Streamlit.}
+    \label{tab:flask_vs_streamlit}
+    \small
+    \begin{tabular}{l l l}
+        \toprule
+        \textbf{Aspek} & \textbf{Flask} & \textbf{Streamlit} \\
+        \midrule
+        Fokus Utama & \textit{Backend API} \& Pengembangan Web Umum & \textit{Data Dashboard} \& \textit{Prototyping} Cepat \\
+        Antarmuka (\textit{Front-End}) & Perlu HTML/CSS/JS manual & Otomatis melalui fungsi Python \\
+        Arsitektur Eksekusi & Siklus \textit{HTTP Request-Response} & \textit{Script Rerun} dari atas ke bawah \\
+        Fleksibilitas & Sangat tinggi & Terbatas pada pola \textit{Data App} \\
+        Target Pengguna & Pengembang \& sistem eksternal lain & Pengguna akhir (\textit{End-User}) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
 \section{Hasil dan Pembahasan}
 
-\subsection{}
+Pada praktikum ini dilakukan penerapan (\textit{deployment}) model klasifikasi penyakit hati menggunakan dua \textit{framework} Python, yaitu **Flask** (Pertemuan X) dan **Streamlit** (Pertemuan XI). Dataset yang digunakan adalah \texttt{hcvdat0.csv} yang berisi catatan klinis pasien serta hasil laboratorium darah dengan 12 fitur prediktor (\texttt{Sex}, \texttt{Age}, \texttt{ALB}, \texttt{ALP}, \texttt{ALT}, \texttt{AST}, \texttt{BIL}, \texttt{CHE}, \texttt{CHOL}, \texttt{CREA}, \texttt{GGT}, dan \texttt{PROT}) serta label target diagnosis (\texttt{Category}) yang mencakup kategori \textit{Blood Donor}, \textit{Suspect Blood Donor}, \textit{Hepatitis}, \textit{Fibrosis}, dan \textit{Cirrhosis}.
 
+\subsection{Model Deployment Menggunakan Flask}
+
+\subsubsection{Pembuatan dan Serialisasi Model Decision Tree}
+Tahap awal pada implementasi Flask adalah melatih model klasifikasi \textit{Decision Tree} menggunakan pustaka \texttt{scikit-learn} dan menyimpannya ke dalam berkas fisik menggunakan \texttt{joblib}. Sebelum pelatihan, dilakukan pembersihan baris kosong (\texttt{dropna()}), penghapusan kolom indeks \texttt{Unnamed: 0}, pengkodean ulang kelas target menjadi nilai numerik $0$ hingga $3$, serta transformasi atribut kategorikal \texttt{Sex} menjadi numerik menggunakan \texttt{LabelEncoder}. Kode utuh pelatihan dan serialisasi model ditunjukkan pada Kode \ref{lst:train_dt}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:train_dt}, caption={Skrip pelatihan dan serialisasi model Decision Tree (\texttt{dt\_model.model})}]
+import pandas as pd
+from sklearn import preprocessing
+from sklearn.tree import DecisionTreeClassifier
+import joblib
+
+def dt(X, y):
+    model = DecisionTreeClassifier(random_state=0)
+    model = model.fit(X, y)
+    filename = 'dt_model.model'
+    joblib.dump(model, filename)
+
+if __name__ == '__main__':
+    # read the dataset
+    pd.options.display.max_columns=None
+    df_ori = pd.read_csv('hcvdat0.csv')
+    df_ori = df_ori.dropna()
+    # get the X and y
+    df_X = df_ori.drop(['Unnamed: 0', 'Category'], axis=1)
+    df_y = df_ori['Category']
+    # relabelling the class
+    df_y = df_y.replace('0=Blood Donor', 0)
+    df_y = df_y.replace('0s=suspect Blood Donor', 0)
+    df_y = df_y.replace('1=Hepatitis', 1)
+    df_y = df_y.replace('2=Fibrosis', 2)
+    df_y = df_y.replace('3=Cirrhosis', 3)
+
+    # get the numerical attributes
+    df_X_numb = df_X.drop(['Sex'], axis=1)
+    # convert single categorical column into numeric, label encoding
+    le = preprocessing.LabelEncoder()
+    df_X['Sex'] = le.fit_transform(df_X['Sex'])
+
+    # combine numerical attributes with newly converted attribute
+    df_X_new = pd.concat([df_X['Sex'], df_X_numb], axis=1)
+    # generate the model
+    print('Generate Decision Tree Model')
+    dt(df_X_new, df_y)
+\end{lstlisting}
+
+Ketika skrip tersebut dijalankan pada terminal, program menampilkan pesan \texttt{Generate Decision Tree Model} dan menghasilkan berkas model terserialisasi bernama \texttt{dt\_model.model}. Berkas ini selanjutnya disalin ke dalam direktori utama aplikasi web Flask agar dapat dimuat saat proses inferensi tanpa perlu melatih ulang dataset.
+
+\subsubsection{Struktur Proyek dan Aplikasi Minimal Flask}
+Proyek web Flask disusun pada direktori \texttt{tabular\_v2} yang terdiri atas folder \texttt{static} (aset CSS/JS), folder \texttt{templates} (berisi \texttt{index.html} dan \texttt{result.html}), berkas model \texttt{dt\_model.model}, serta skrip utama \texttt{tabular\_api.py}, seperti terlihat pada Gambar \ref{fig:flask_structure}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.38\textwidth]{../images/ss_p13/flask_structure.png}
+    \caption{Struktur direktori proyek aplikasi web Flask (\texttt{tabular\_v2}).}
+    \label{fig:flask_structure}
+\end{figure}
+
+Aplikasi Flask diinisialisasi dengan membuat objek \texttt{app = Flask(\_\_name\_\_)} serta mendefinisikan \textit{route} dasar \texttt{"/tabular/"} yang mengembalikan halaman formulir masukan \texttt{index.html} melalui fungsi \texttt{render\_template}, seperti ditunjukkan pada Kode \ref{lst:flask_minimal}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:flask_minimal}, caption={Inisialisasi aplikasi minimal Flask dan \textit{endpoint} halaman utama}]
+from flask import Flask, redirect, url_for, request, render_template
+
+app = Flask(__name__)
+
+# load index.html / first page. receive input variable from user
+@app.route("/tabular/")
+def index():
+    return render_template('index.html')
+
+if __name__ == "__main__":
+    # host = ip address, port = port number
+    # app.run(host='127.0.0.1', port='5001')
+    app.run()
+\end{lstlisting}
+
+\subsubsection{Integrasi Model pada Endpoint Prediksi Flask}
+Untuk memproses data pasien yang dikirimkan melalui formulir web, ditambahkan \textit{endpoint} \texttt{'/tabular/result/'} dengan metode HTTP \texttt{POST} pada berkas \texttt{tabular\_api.py}. \textit{Endpoint} ini membaca 12 parameter input dari \texttt{request.form}, memuat model \texttt{dt\_model.model} via \texttt{joblib.load}, mengonversi nilai masukan menggunakan fungsi pembantu \texttt{\_to\_float} dan \texttt{\_encode\_sex}, lalu menyusun \texttt{DataFrame} dengan urutan kolom yang identik dengan fase pelatihan sebelum memanggil \texttt{loaded\_model.predict(df\_input)}. Implementasi lengkap \textit{endpoint} prediksi disajikan pada Kode \ref{lst:flask_predict}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:flask_predict}, caption={Implementasi \textit{endpoint} prediksi pada \texttt{tabular\_api.py}}]
+import pandas as pd
+import joblib
+from typing import Optional
+from flask import Flask, redirect, url_for, request, render_template
+
+@app.route('/tabular/result/', methods=["POST"])
+def prediction_result():
+    # receiving parameters sent by client
+    age = request.form.get('age')
+    sex = request.form.get('sex')
+    alb = request.form.get('alb')
+    alp = request.form.get('alp')
+    alt = request.form.get('alt')
+    ast = request.form.get('ast')
+    bil = request.form.get('bil')
+    che = request.form.get('che')
+    chol = request.form.get('chol')
+    crea = request.form.get('crea')
+    ggt = request.form.get('ggt')
+    prot = request.form.get('prot')
+
+    # load the trained model
+    filename = 'dt_model.model'
+    loaded_model = joblib.load(filename)
+
+    # helper converters
+    def _to_float(x: Optional[str]) -> float:
+        return float(x) if x is not None and x != '' else float('nan')
+
+    def _encode_sex(x: Optional[str]) -> int:
+        if x is None:
+            return 0
+        s = str(x).strip().lower()
+        if s in ('m', 'male', '1', 'true'):
+            return 1
+        if s in ('f', 'female', '0', 'false'):
+            return 0
+        try:
+            return int(float(s))
+        except Exception:
+            return 0
+
+    sex_enc = _encode_sex(sex)
+
+    # create new dataframe matching training feature order
+    columns_order = ['Sex', 'Age', 'ALB', 'ALP', 'ALT', 'AST', 'BIL', 'CHE', 'CHOL', 'CREA', 'GGT', 'PROT']
+    df_input = pd.DataFrame(columns=columns_order)
+    df_input.loc[0] = [
+        sex_enc, _to_float(age), _to_float(alb), _to_float(alp),
+        _to_float(alt), _to_float(ast), _to_float(bil), _to_float(che),
+        _to_float(chol), _to_float(crea), _to_float(ggt), _to_float(prot),
+    ]
+
+    # make prediction
+    result = loaded_model.predict(df_input)
+    for i in result:
+        int_result = int(i)
+        if int_result == 0:
+            decision = 'Suspect Blood Donor'
+        elif int_result == 1:
+            decision = 'Hepatitis'
+        elif int_result == 2:
+            decision = 'Fibrosis'
+        elif int_result == 3:
+            decision = 'Cirrhosis'
+        else:
+            decision = 'Not defined'
+
+    # return the output and load result.html
+    return render_template('result.html', age=age, sex=sex, alb=alb, alp=alp,
+                           alt=alt, ast=ast, bil=bil, che=che, chol=chol,
+                           crea=crea, ggt=ggt, prot=prot, status=decision)
+\end{lstlisting}
+
+\subsubsection{Pengujian Server WSGI dan Antarmuka Web Flask}
+Aplikasi dijalankan melalui server pengembangan WSGI bawaan Flask dengan perintah \texttt{python ./tabular\_api.py} yang aktif pada alamat \texttt{http://127.0.0.1:5000} (Gambar \ref{fig:flask_terminal}). Ketika pengguna mengakses \texttt{127.0.0.1:5000/tabular}, peramban menampilkan formulir masukan \textit{Disease Prediction} (Gambar \ref{fig:flask_input}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../images/ss_p13/flask_terminal.png}
+    \caption{Eksekusi server pengembangan WSGI Flask pada terminal.}
+    \label{fig:flask_terminal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../images/ss_p13/flask_input.png}
+    \caption{Tampilan halaman formulir input \texttt{/tabular/} pada aplikasi Flask.}
+    \label{fig:flask_input}
+\end{figure}
+
+Setelah data uji dimasukkan (\texttt{Age=30, Sex=1, ALB=39, ALP=100, ALT=28, AST=143, BIL=15, CHE=5, CHOL=4, CREA=72, GGT=400, PROT=73}) dan tombol \textit{Submit} ditekan, server meneruskan permintaan ke \texttt{/tabular/result/} dan merender halaman \texttt{result.html} yang menampilkan hasil prediksi diagnosis **Cirrhosis** sebagaimana terlihat pada Gambar \ref{fig:flask_result}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../images/ss_p13/flask_result.png}
+    \caption{Tampilan halaman hasil prediksi \texttt{/tabular/result/} pada aplikasi Flask.}
+    \label{fig:flask_result}
+\end{figure}
+
+\subsection{Model Deployment Menggunakan Streamlit}
+
+\subsubsection{Konfigurasi Proyek, Tata Letak, dan Sidebar}
+Pada bagian kedua praktikum, model \texttt{dt\_model.model} yang sama diintegrasikan ke dalam aplikasi web interaktif berbasis Streamlit pada satu berkas utama bernama \texttt{app.py}. Aplikasi dijalankan dari terminal dengan perintah \texttt{streamlit run app.py} pada alamat \texttt{http://localhost:8501}. Konfigurasi dasar mencakup pengaturan metadata halaman (\texttt{st.set\_page\_config}), judul aplikasi (\texttt{st.title}), tata letak dua kolom (\texttt{st.columns(2)}), serta penambahan panel samping (\texttt{st.sidebar}) seperti pada Kode \ref{lst:st_layout} dan hasil tampilannya pada Gambar \ref{fig:st_sidebar}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:st_layout}, caption={Konfigurasi halaman, tata letak kolom, dan \textit{sidebar} pada Streamlit}]
+import streamlit as st
+
+st.set_page_config(
+    page_title="HCV Tabular Predictor",
+    page_icon=":stethoscope:",
+    layout="centered"
+)
+
+st.title(":stethoscope: Hepatitis (HCV) Tabular Predictor")
+st.caption("Prediction app using the trained Decision Tree model")
+
+st.sidebar.header("Sidebar")
+st.sidebar.write("This is the sidebar content.")
+st.sidebar.caption("Sidebar caption goes here.")
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{../images/ss_p13/st_sidebar.png}
+    \caption{Tampilan antarmuka awal Streamlit dengan \textit{sidebar} dan tata letak dua kolom.}
+    \label{fig:st_sidebar}
+\end{figure}
+
+\subsubsection{Optimasi Caching, Manajemen Session State, dan Tombol Reset}
+Karena Streamlit menjalankan ulang seluruh skrip setiap kali pengguna berinteraksi dengan \textit{widget}, pemuatan model \texttt{dt\_model.model} dibungkus dengan dekorator \texttt{@st.cache\_resource(show\_spinner=True)} agar berkas model hanya dibaca satu kali dan tersimpan di memori global. Selain itu, didefinisikan kamus nilai bawaan \texttt{DEFAULTS} yang diinisialisasikan ke dalam \texttt{st.session\_state} serta tombol \textit{Reset to defaults} yang memicu \texttt{st.rerun()} untuk mengembalikan nilai seluruh formulir ke kondisi awal, seperti ditunjukkan pada Kode \ref{lst:st_state}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:st_state}, caption={Optimasi \textit{caching} model, manajemen \textit{session state}, dan tombol reset}]
+import joblib
+from typing import Optional
+
+MODEL_PATH = "dt_model.model"
+
+DEFAULTS = {
+    "age": 30, "sex": "Male", "alb": 39.0, "alp": 100.0,
+    "alt": 28.0, "ast": 143.0, "bil": 15.0, "che": 5.0,
+    "chol": 4.0, "crea": 72.0, "ggt": 400.0, "prot": 70.0,
+}
+
+for k, v in DEFAULTS.items():
+    if k not in st.session_state:
+        st.session_state[k] = v
+
+@st.cache_resource(show_spinner=True)
+def load_model(path: str = MODEL_PATH):
+    return joblib.load(path)
+
+def _to_float(x: Optional[float]) -> float:
+    try:
+        return float(x) if x is not None else float('nan')
+    except Exception:
+        return float('nan')
+
+def _encode_sex(x: Optional[str]) -> int:
+    if x is None:
+        return 0
+    s = str(x).strip().lower()
+    if s in ("m", "male", "1", "true"):
+        return 1
+    if s in ("f", "female", "0", "false"):
+        return 0
+    try:
+        return int(float(s))
+    except Exception:
+        return 0
+
+top_col1, top_col2 = st.columns([1, 1])
+with top_col2:
+    if st.button("Reset to defaults", type="secondary"):
+        for k, v in DEFAULTS.items():
+            st.session_state[k] = v
+        st.rerun()
+\end{lstlisting}
+
+\subsubsection{Formulir Input Interaktif dan Inferensi Prediksi Visual}
+Seluruh 12 parameter laboratorium disusun ke dalam kontainer \texttt{st.form("input-form")} yang dibagi rata ke dalam dua kolom vertikal (\texttt{col1} dan \texttt{col2}) menggunakan \textit{widget} \texttt{st.number\_input} dan \texttt{st.selectbox}. Penggunaan \texttt{st.form} memastikan aplikasi tidak melakukan prediksi berulang sebelum pengguna menekan tombol \texttt{st.form\_submit\_button("Predict")}. Saat tombol ditekan (\texttt{if submitted:}), aplikasi menampilkan indikator pemuatan \texttt{st.spinner}, melakukan inferensi dengan model ter-\textit{cache}, serta menyajikan hasilnya melalui \texttt{st.success}, \texttt{st.metric}, dan rincian input di dalam \texttt{st.expander("Input Summary")}. Implementasi lengkapnya ditunjukkan pada Kode \ref{lst:st_form}.
+
+\begin{lstlisting}[style=pythonnb, label={lst:st_form}, caption={Formulir input interaktif dan tampilan hasil prediksi pada Streamlit}]
+import pandas as pd
+
+with st.form("input-form"):
+    st.subheader("Enter Patient Lab Values")
+    col1, col2 = st.columns(2)
+    with col1:
+        age = st.number_input("Age", min_value=0, max_value=120, value=st.session_state["age"], step=1, key="age")
+        sex = st.selectbox("Sex", options=["Male", "Female"], index=0 if st.session_state["sex"] == "Male" else 1, key="sex")
+        alb = st.number_input("ALB (Albumin)", min_value=0.0, value=st.session_state["alb"], step=0.1, key="alb")
+        alp = st.number_input("ALP (Alkaline Phosphatase)", min_value=0.0, value=st.session_state["alp"], step=0.1, key="alp")
+        alt = st.number_input("ALT (Alanine Transaminase)", min_value=0.0, value=st.session_state["alt"], step=0.1, key="alt")
+        ast = st.number_input("AST (Aspartate Transaminase)", min_value=0.0, value=st.session_state["ast"], step=0.1, key="ast")
+    with col2:
+        bil = st.number_input("BIL (Bilirubin)", min_value=0.0, value=st.session_state["bil"], step=0.1, key="bil")
+        che = st.number_input("CHE (Cholinesterase)", min_value=0.0, value=st.session_state["che"], step=0.1, key="che")
+        chol = st.number_input("CHOL (Cholesterol)", min_value=0.0, value=st.session_state["chol"], step=0.1, key="chol")
+        crea = st.number_input("CREA (Creatinine)", min_value=0.0, value=st.session_state["crea"], step=0.1, key="crea")
+        ggt = st.number_input("GGT (Gamma-Glutamyl Transferase)", min_value=0.0, value=st.session_state["ggt"], step=0.1, key="ggt")
+        prot = st.number_input("PROT (Total Protein)", min_value=0.0, value=st.session_state["prot"], step=0.1, key="prot")
+
+    submitted = st.form_submit_button("Predict")
+
+if submitted:
+    with st.spinner("Loading model and predicting..."):
+        model = load_model(MODEL_PATH)
+        sex_enc = _encode_sex(sex)
+        columns_order = ['Sex', 'Age', 'ALB', 'ALP', 'ALT', 'AST', 'BIL', 'CHE', 'CHOL', 'CREA', 'GGT', 'PROT']
+        df_input = pd.DataFrame(columns=columns_order)
+        df_input.loc[0] = [
+            sex_enc, _to_float(age), _to_float(alb), _to_float(alp),
+            _to_float(alt), _to_float(ast), _to_float(bil), _to_float(che),
+            _to_float(chol), _to_float(crea), _to_float(ggt), _to_float(prot),
+        ]
+        result = model.predict(df_input)
+        int_result = int(result[0])
+        if int_result == 0:
+            decision = "Suspect Blood Donor"
+        elif int_result == 1:
+            decision = "Hepatitis"
+        elif int_result == 2:
+            decision = "Fibrosis"
+        elif int_result == 3:
+            decision = "Cirrhosis"
+        else:
+            decision = "Not defined"
+
+    st.success("Prediction complete")
+    st.metric(label="Predicted Status", value=decision)
+    with st.expander("Input Summary"):
+        st.write({
+            "age": age, "sex": sex, "alb": alb, "alp": alp,
+            "alt": alt, "ast": ast, "bil": bil, "che": che,
+            "chol": chol, "crea": crea, "ggt": ggt, "prot": prot,
+        })
+\end{lstlisting}
+
+Tampilan antarmuka formulir input serta hasil prediksi pada aplikasi Streamlit ditunjukkan secara berurutan pada Gambar \ref{fig:st_input} dan Gambar \ref{fig:st_output}. Dengan masukan nilai laboratorium bawaan yang serupa, aplikasi Streamlit menampilkan status prediksi **Cirrhosis** secara langsung pada halaman yang sama tanpa perpindahan rute URL.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../images/ss_p13/st_input.png}
+    \caption{Tampilan halaman formulir input pasien pada aplikasi Streamlit.}
+    \label{fig:st_input}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../images/ss_p13/st_output.png}
+    \caption{Tampilan halaman input dan hasil prediksi (\textit{Cirrhosis}) pada aplikasi Streamlit.}
+    \label{fig:st_output}
+\end{figure}
+
+\subsection{Analisis Perbandingan Implementasi Flask dan Streamlit}
+Berdasarkan hasil implementasi kedua metode pada model \texttt{dt\_model.model}, terlihat perbedaan yang jelas dari sisi efisiensi pengembangan maupun struktur kode. Pada pendekatan **Flask**, pengembang harus memisahkan logika \textit{backend} (\texttt{tabular\_api.py}) dan templat tampilan HTML (\texttt{index.html} dan \texttt{result.html}), serta mendefinisikan \textit{routing} URL (\texttt{/tabular/} dan \texttt{/tabular/result/}) secara eksplisit. Keunggulan pendekatan ini adalah fleksibilitas tinggi untuk dikonsumsi oleh aplikasi eksternal melalui RESTful API maupun kustomisasi penuh antarmuka web di lingkungan produksi dengan server HTTP dedikasi seperti NGINX atau Apache.
+
+Sebaliknya, pendekatan **Streamlit** menyederhanakan seluruh proses pengembangan menjadi satu berkas Python (\texttt{app.py}) tanpa memerlukan kode HTML atau CSS manual. Fitur bawaan seperti \texttt{st.form}, \texttt{st.metric}, \texttt{st.session\_state}, dan \texttt{@st.cache\_resource} memungkinkan penyajian hasil prediksi beserta ringkasan masukan secara interaktif dan responsif dalam waktu singkat. Oleh karena itu, Streamlit sangat optimal untuk kebutuhan \textit{prototyping} cepat, demonstrasi model, maupun dasbor analitik internal, sementara Flask lebih unggul apabila model hendak diintegrasikan sebagai layanan \textit{backend} pada arsitektur perangkat lunak yang kompleks.
+
+\subsection{Tugas dan Analisis: Deployment Model Proyek Kelompok (UTS PPD)}
+
+Sebagai penyelesaian tugas pada Bab Flask dan Bab Streamlit, dilakukan pelatihan model serta pembangunan dasbor prediksi menggunakan dataset proyek kelompok \textit{World Bank Real-Time Food Prices} (\texttt{WLD\_RTFP\_country\_2023-10-02.csv} dan metadata \texttt{WLD\_RTP\_details\_2023-10-02.csv}) yang bersumber dari notebook \texttt{UTS PPD.ipynb}. Dataset mencakup 4.798 baris indeks harga pangan bulanan dari 25 negara (periode Januari 2007 hingga Oktober 2023).
+
+\subsubsection{Pelatihan dan Serialisasi Model Proyek Kelompok}
+Tahap prapemrosesan pada skrip \texttt{uts\_project/train\_model.py} mengikuti alur \texttt{UTS PPD.ipynb}, meliputi pembersihan 64 baris awal \texttt{close} kosong, pembuangan nilai mikro (\texttt{close < 0.05}), pembentukan 43 fitur (perubahan momentum \texttt{chg\_1m..12m}, lag \textit{return}, \textit{rolling mean gap} dan volatilitas, rasio \textit{intramonth}, fitur siklik bulan, serta \textit{one-hot encoding} 25 negara), pembagian data kronologis (\textit{Train} = 3.175 baris s.d. Nov 2019, \textit{Val} = 575 baris 2020--2021, \textit{Test} = 525 baris 2022--2023), \textit{winsorizing} kuantil 1\%--99\%, dan normalisasi \texttt{StandardScaler}. Tiga model regresi (\textit{Linear Regression}, \textit{Random Forest}, dan \textit{MLP}) dilatih untuk memprediksi \textit{log-return} bulan berikutnya (\texttt{ret\_next}), lalu disimpan menggunakan \texttt{joblib} menjadi berkas \texttt{model\_lr.pkl}, \texttt{model\_rf.pkl}, \texttt{model\_mlp.pkl}, dan \texttt{scaler.pkl} (Gambar \ref{fig:uts_train_terminal} dan Tabel \ref{tab:uts_eval}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../images/ss_p13/uts_train_terminal.png}
+    \caption{Eksekusi skrip pelatihan dan serialisasi model proyek kelompok (\texttt{train\_model.py}).}
+    \label{fig:uts_train_terminal}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil Evaluasi Model Proyek Kelompok pada Data Validasi dan Test.}
+    \label{tab:uts_eval}
+    \small
+    \begin{tabular}{l c c c c c}
+        \toprule
+        \textbf{Algoritma Model} & \textbf{Val MAE} & \textbf{Val MAPE} & \textbf{Test MAE} & \textbf{Test $R^2$} & \textbf{Test MAPE} \\
+        \midrule
+        Linear Regression & 0.02331 & 2.29\% & 0.01964 & 0.2811 & 1.94\% \\
+        Random Forest & 0.02276 & 2.24\% & 0.01999 & 0.2424 & 1.97\% \\
+        MLP Regressor & 0.02667 & 2.64\% & 0.02358 & 0.0708 & 2.34\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Dashboard Prediksi Harga Pangan dengan Flask (Tugas Bab Flask)}
+Dasbor berbasis Flask diimplementasikan pada berkas \texttt{uts\_project/flask\_app/app.py} dengan memanfaatkan modul inferensi bersama \texttt{predictor.py}. Aplikasi menyediakan rute \texttt{/} (tampilan awal), \texttt{/predict} (metode \texttt{POST} untuk menghitung \textit{log-return} serta konversi harga prediksi $\hat{P}_{t+1} = P_t \cdot \exp(\hat{r}_{t+1})$ dan status peringatan lonjakan harga), serta \textit{endpoint} JSON \texttt{/api/country/<name>} untuk memuat nilai OHLC terkini secara dinamis ketika pengguna mengganti negara. Antarmuka web menyajikan panel metadata negara, formulir input OHLC dan pemilihan algoritma, kartu KPI, grafik tren historis 18 bulan beserta titik prediksi (Chart.js), dan tabel evaluasi model. Pengujian pada data Sudan (Oktober 2023, \texttt{Close = 94.4200}) dengan model \textit{Random Forest} menghasilkan prediksi bulan berikutnya sebesar \texttt{95.6562} (\texttt{+1.31\%}, status \textit{Normal}) seperti ditunjukkan pada Gambar \ref{fig:uts_flask_dash}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../images/ss_p13/uts_flask_dashboard.png}
+    \caption{Tampilan dasbor Flask proyek kelompok untuk prediksi indeks harga pangan (\textit{Sudan}).}
+    \label{fig:uts_flask_dash}
+\end{figure}
+
+\subsubsection{Dashboard Prediksi Harga Pangan dengan Streamlit (Tugas Bab Streamlit)}
+Dasbor berbasis Streamlit dibangun pada berkas \texttt{uts\_project/streamlit\_app/app.py} dengan memanfaatkan \texttt{@st.cache\_resource} untuk pemuatan model terlatih serta \texttt{st.sidebar} yang memuat formulir input (\texttt{st.form}) negara, pilihan algoritma, nilai OHLC, dan bulan observasi. Di area utama, hasil inferensi divisualisasikan secara langsung menggunakan empat kartu metrik (\texttt{st.metric}), grafik garis tren historis dan proyeksi prediksi (\texttt{st.pyplot}), tabel evaluasi model (\texttt{st.dataframe}), serta rincian input JSON di dalam \texttt{st.expander}. Pengujian pada data Afghanistan (Oktober 2023, \texttt{Close = 1.4200}) menggunakan \textit{Random Forest} menghasilkan prediksi indeks bulan berikutnya sebesar \texttt{1.4212} (\texttt{+0.08\%}, status \textit{Normal}) sebagaimana terlihat pada Gambar \ref{fig:uts_st_dash}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../images/ss_p13/uts_streamlit_dashboard.png}
+    \caption{Tampilan dasbor Streamlit proyek kelompok untuk prediksi indeks harga pangan (\textit{Afghanistan}).}
+    \label{fig:uts_st_dash}
+\end{figure}
 
 \newpage
 \section{Kesimpulan}
+Berdasarkan praktikum \textit{model deployment} menggunakan Flask dan Streamlit yang telah dilaksanakan, dapat ditarik beberapa kesimpulan sebagai berikut:
+\begin{enumerate}
+    \item Tahap \textit{model deployment} berhasil mengubah model klasifikasi penyakit hati \textit{Decision Tree} (\texttt{dt\_model.model}) dari objek statis di memori menjadi layanan prediksi interaktif yang dapat diakses melalui peramban web.
+    \item Proses serialisasi menggunakan \texttt{joblib.dump} dan deserialisasi menggunakan \texttt{joblib.load} memungkinkan model digunakan secara langsung pada aplikasi Flask maupun Streamlit tanpa perlu melakukan pelatihan ulang terhadap dataset \texttt{hcvdat0.csv}.
+    \item Implementasi menggunakan \textit{framework} Flask bekerja dengan skema \textit{client-server} melalui pemisahan rute \texttt{/tabular/} untuk formulir masukan HTML dan \texttt{/tabular/result/} (metode \texttt{POST}) untuk memproses inferensi dan menampilkan halaman hasil prediksi.
+    \item Implementasi menggunakan \textit{framework} Streamlit mempercepat pembangunan antarmuka aplikasi data secara murni menggunakan Python melalui kombinasi tata letak kolom, \textit{widget} formulir, manajemen \texttt{st.session\_state}, serta optimasi pemuatan model dengan \texttt{@st.cache\_resource}.
+    \item Kedua aplikasi menghasilkan keluaran prediksi yang konsisten (\textit{Cirrhosis} pada sampel data uji), di mana Flask lebih sesuai untuk pengembangan \textit{backend API} dan integrasi sistem produksi, sedangkan Streamlit lebih efisien untuk pembuatan purwarupa cepat (\textit{rapid prototyping}) dan dasbor visual interaktif.
+    \item Pada penerapan proyek kelompok (\texttt{WLD\_RTFP\_country\_2023-10-02.csv} dari \texttt{UTS PPD.ipynb}), ketiga model regresi (\textit{Linear Regression}, \textit{Random Forest}, dan \textit{MLP}) berhasil dilatih dengan 43 fitur serta diintegrasikan ke dalam dasbor Flask dan Streamlit yang mampu menampilkan proyeksi harga pangan bulan berikutnya, status peringatan lonjakan (\textit{spike}), dan perbandingan metrik evaluasi secara interaktif.
+\end{enumerate}
+
 \newpage
 \renewcommand{\refname}{\section{Daftar Pustaka}}
 \bibliographystyle{IEEEtran}
 \bibliography{ref}
+
 \end{document}

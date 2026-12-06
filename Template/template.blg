@@ -4,7 +4,6 @@ The top-level auxiliary file: template.aux
 Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: IEEEtran.bst
 Reallocating 'name_of_file' (item size: 1) to 4 items.
-I found no \citation commands---while reading file template.aux
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
@@ -16,45 +15,44 @@ Database file #1: ref.bib
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
 
 Done.
-You've used 0 entries,
+You've used 8 entries,
             4087 wiz_defined-function locations,
-            821 strings with 7288 characters,
-and the built_in function-call counts, 104 in all, are:
-= -- 0
-> -- 0
-< -- 0
-+ -- 0
-- -- 0
-* -- 19
-:= -- 27
-add.period$ -- 0
-call.type$ -- 0
-change.case$ -- 0
-chr.to.int$ -- 0
-cite$ -- 0
-duplicate$ -- 0
-empty$ -- 1
-format.name$ -- 0
-if$ -- 3
+            871 strings with 8796 characters,
+and the built_in function-call counts, 5187 in all, are:
+= -- 367
+> -- 153
+< -- 32
++ -- 82
+- -- 36
+* -- 247
+:= -- 764
+add.period$ -- 16
+call.type$ -- 8
+change.case$ -- 8
+chr.to.int$ -- 84
+cite$ -- 8
+duplicate$ -- 378
+empty$ -- 456
+format.name$ -- 35
+if$ -- 1194
 int.to.chr$ -- 0
-int.to.str$ -- 0
-missing$ -- 0
-newline$ -- 23
-num.names$ -- 0
-pop$ -- 0
+int.to.str$ -- 8
+missing$ -- 72
+newline$ -- 47
+num.names$ -- 8
+pop$ -- 205
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 1
+skip$ -- 374
 stack$ -- 0
-substring$ -- 0
-swap$ -- 0
-text.length$ -- 0
+substring$ -- 195
+swap$ -- 275
+text.length$ -- 4
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 0
+type$ -- 8
 warning$ -- 0
-while$ -- 0
-width$ -- 0
-write$ -- 22
-(There was 1 error message)
+while$ -- 18
+width$ -- 9
+write$ -- 88

@@ -2,12 +2,86 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{han2022data}
+\citation{kreuzberger2023mlops}
+\citation{vanrossum2009python}
+\citation{pedregosa2011scikit}
 \@writefile{toc}{\contentsline {section}{\numberline {A}Tujuan}{1}{section.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {B}Dasar Teori}{1}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {C}Hasil dan Pembahasan}{1}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}}{1}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {D}Kesimpulan}{2}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Siklus Pengembangan dan Deployment Model Machine Learning}{1}{subsection.2.1}\protected@file@percent }
+\citation{grinberg2018flask}
+\citation{pallets2024flask}
+\citation{khorasani2022streamlit}
+\citation{streamlit2024docs}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Serialisasi dan Deserialisasi Model (Pickle dan Joblib)}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Framework Flask dan Arsitektur Client-Server}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Skema alur data \textit  {client-server} pada \textit  {deployment} model menggunakan Flask.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:flask_arch}{{1}{2}{Skema alur data \textit {client-server} pada \textit {deployment} model menggunakan Flask}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Framework Streamlit dan Arsitektur Script Rerun}{2}{subsection.2.4}\protected@file@percent }
+\citation{grinberg2018flask}
+\citation{khorasani2022streamlit}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.5}Perbandingan Paradigma Flask dan Streamlit}{3}{subsection.2.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Perbandingan Paradigma dan Arsitektur Flask vs Streamlit.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:flask_vs_streamlit}{{1}{3}{Perbandingan Paradigma dan Arsitektur Flask vs Streamlit}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Hasil dan Pembahasan}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Model Deployment Menggunakan Flask}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.1}Pembuatan dan Serialisasi Model Decision Tree}{4}{subsubsection.3.1.1}\protected@file@percent }
+\newlabel{lst:train_dt}{{1}{4}{Skrip pelatihan dan serialisasi model Decision Tree (\texttt {dt\_model.model})}{lstlisting.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}Skrip pelatihan dan serialisasi model Decision Tree (\texttt  {dt\_model.model})}{4}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.2}Struktur Proyek dan Aplikasi Minimal Flask}{5}{subsubsection.3.1.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Struktur direktori proyek aplikasi web Flask (\texttt  {tabular\_v2}).}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:flask_structure}{{2}{5}{Struktur direktori proyek aplikasi web Flask (\texttt {tabular\_v2})}{figure.2}{}}
+\newlabel{lst:flask_minimal}{{2}{5}{Inisialisasi aplikasi minimal Flask dan \textit {endpoint} halaman utama}{lstlisting.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}Inisialisasi aplikasi minimal Flask dan \textit  {endpoint} halaman utama}{5}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.3}Integrasi Model pada Endpoint Prediksi Flask}{6}{subsubsection.3.1.3}\protected@file@percent }
+\newlabel{lst:flask_predict}{{3}{6}{Implementasi \textit {endpoint} prediksi pada \texttt {tabular\_api.py}}{lstlisting.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}Implementasi \textit  {endpoint} prediksi pada \texttt  {tabular\_api.py}}{6}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.4}Pengujian Server WSGI dan Antarmuka Web Flask}{7}{subsubsection.3.1.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Eksekusi server pengembangan WSGI Flask pada terminal.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:flask_terminal}{{3}{8}{Eksekusi server pengembangan WSGI Flask pada terminal}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Tampilan halaman formulir input \texttt  {/tabular/} pada aplikasi Flask.}}{8}{figure.4}\protected@file@percent }
+\newlabel{fig:flask_input}{{4}{8}{Tampilan halaman formulir input \texttt {/tabular/} pada aplikasi Flask}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Tampilan halaman hasil prediksi \texttt  {/tabular/result/} pada aplikasi Flask.}}{9}{figure.5}\protected@file@percent }
+\newlabel{fig:flask_result}{{5}{9}{Tampilan halaman hasil prediksi \texttt {/tabular/result/} pada aplikasi Flask}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Model Deployment Menggunakan Streamlit}{9}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.1}Konfigurasi Proyek, Tata Letak, dan Sidebar}{9}{subsubsection.3.2.1}\protected@file@percent }
+\newlabel{lst:st_layout}{{4}{9}{Konfigurasi halaman, tata letak kolom, dan \textit {sidebar} pada Streamlit}{lstlisting.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}Konfigurasi halaman, tata letak kolom, dan \textit  {sidebar} pada Streamlit}{9}{lstlisting.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Tampilan antarmuka awal Streamlit dengan \textit  {sidebar} dan tata letak dua kolom.}}{10}{figure.6}\protected@file@percent }
+\newlabel{fig:st_sidebar}{{6}{10}{Tampilan antarmuka awal Streamlit dengan \textit {sidebar} dan tata letak dua kolom}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.2}Optimasi Caching, Manajemen Session State, dan Tombol Reset}{10}{subsubsection.3.2.2}\protected@file@percent }
+\newlabel{lst:st_state}{{5}{10}{Optimasi \textit {caching} model, manajemen \textit {session state}, dan tombol reset}{lstlisting.5}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {5}Optimasi \textit  {caching} model, manajemen \textit  {session state}, dan tombol reset}{10}{lstlisting.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.3}Formulir Input Interaktif dan Inferensi Prediksi Visual}{11}{subsubsection.3.2.3}\protected@file@percent }
+\newlabel{lst:st_form}{{6}{11}{Formulir input interaktif dan tampilan hasil prediksi pada Streamlit}{lstlisting.6}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6}Formulir input interaktif dan tampilan hasil prediksi pada Streamlit}{11}{lstlisting.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Tampilan halaman formulir input pasien pada aplikasi Streamlit.}}{13}{figure.7}\protected@file@percent }
+\newlabel{fig:st_input}{{7}{13}{Tampilan halaman formulir input pasien pada aplikasi Streamlit}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Tampilan halaman input dan hasil prediksi (\textit  {Cirrhosis}) pada aplikasi Streamlit.}}{14}{figure.8}\protected@file@percent }
+\newlabel{fig:st_output}{{8}{14}{Tampilan halaman input dan hasil prediksi (\textit {Cirrhosis}) pada aplikasi Streamlit}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Analisis Perbandingan Implementasi Flask dan Streamlit}{14}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.4}Tugas dan Analisis: Deployment Model Proyek Kelompok (UTS PPD)}{15}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.1}Pelatihan dan Serialisasi Model Proyek Kelompok}{15}{subsubsection.3.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Eksekusi skrip pelatihan dan serialisasi model proyek kelompok (\texttt  {train\_model.py}).}}{15}{figure.9}\protected@file@percent }
+\newlabel{fig:uts_train_terminal}{{9}{15}{Eksekusi skrip pelatihan dan serialisasi model proyek kelompok (\texttt {train\_model.py})}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Hasil Evaluasi Model Proyek Kelompok pada Data Validasi dan Test.}}{16}{table.2}\protected@file@percent }
+\newlabel{tab:uts_eval}{{2}{16}{Hasil Evaluasi Model Proyek Kelompok pada Data Validasi dan Test}{table.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.2}Dashboard Prediksi Harga Pangan dengan Flask (Tugas Bab Flask)}{16}{subsubsection.3.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Tampilan dasbor Flask proyek kelompok untuk prediksi indeks harga pangan (\textit  {Sudan}).}}{16}{figure.10}\protected@file@percent }
+\newlabel{fig:uts_flask_dash}{{10}{16}{Tampilan dasbor Flask proyek kelompok untuk prediksi indeks harga pangan (\textit {Sudan})}{figure.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.3}Dashboard Prediksi Harga Pangan dengan Streamlit (Tugas Bab Streamlit)}{17}{subsubsection.3.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Tampilan dasbor Streamlit proyek kelompok untuk prediksi indeks harga pangan (\textit  {Afghanistan}).}}{17}{figure.11}\protected@file@percent }
+\newlabel{fig:uts_st_dash}{{11}{17}{Tampilan dasbor Streamlit proyek kelompok untuk prediksi indeks harga pangan (\textit {Afghanistan})}{figure.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Kesimpulan}{18}{section.4}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{ref}
-\@writefile{toc}{\contentsline {section}{\numberline {E}Daftar Pustaka}{3}{section.5}\protected@file@percent }
-\gdef \@abspage@last{4}
+\bibcite{han2022data}{1}
+\bibcite{kreuzberger2023mlops}{2}
+\bibcite{vanrossum2009python}{3}
+\bibcite{pedregosa2011scikit}{4}
+\bibcite{grinberg2018flask}{5}
+\bibcite{pallets2024flask}{6}
+\bibcite{khorasani2022streamlit}{7}
+\bibcite{streamlit2024docs}{8}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Daftar Pustaka}{19}{section.5}\protected@file@percent }
+\gdef \@abspage@last{20}
